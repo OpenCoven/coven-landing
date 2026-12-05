@@ -1,5 +1,7 @@
 # coven-landing
 
+<img src="https://raw.githubusercontent.com/OpenCoven/.github/93d44fab673718401cf8374d1a579813c163db1b/profile/assets/readme-kit/reference.svg" width="100%" alt="" />
+
 Landing page for OpenCoven built with [Astro](https://astro.build).
 
 ## Develop
