@@ -59,10 +59,17 @@ analytics/      PostHog provisioning kit         (never deployed; see analytics/
 tests/          Playwright suite                 (redesign.spec.ts)
 ```
 
-The redesign pages were ported from Claude Design exports into ordinary Astro
-components and plain script modules; design iteration now happens in this
-repo. The landing hero is a single column whose visual is the session table; the
-earlier interactive dial (`public/warded-braid.js`) is kept in the repo but unused.
+The homepage and `/how-it-works` share `src/layouts/CovenLanding.astro`, `src/styles/home.css` and
+`src/scripts/home.js`. The review example is illustrative. Decisions live
+only in the current page. No session data is fetched. The homepage uses
+four Latin font faces from the existing Fontsource dependencies. The
+older redesign modules still support secondary pages.
+
+The raven plates and familiar portraits are original generated illustrations.
+Gemini, Hermes, OpenClaw, OpenCode, Ollama and LM Studio use [Lobe Icons](https://github.com/lobehub/lobe-icons) with the bundled MIT notice.
+The Apple, Discord and Claude artwork comes from [Simple Icons](https://github.com/simple-icons/simple-icons).
+The GitHub and Copilot marks come from [Octicons](https://github.com/primer/octicons)
+under the MIT license in `public/logos/octicons-LICENSE.txt`.
 
 Vercel auto-detects Astro (pnpm via `pnpm-lock.yaml`) and serves `dist/`.
 `vercel.json` adds the `/party` and `/weekly` Discord redirects and rewrites
@@ -72,7 +79,15 @@ below).
 
 ## Download pipeline
 
-The hero's primary download card detects the visitor's platform
+The homepage picker links directly to the stable `/download/:platform`
+resolver for all four desktop installers, with iOS beta and the GitHub
+release record listed separately. Progress and cancellation live in the
+browser download manager. This avoids buffering entire installers in
+JavaScript and keeps the same links usable if scripting is disabled.
+
+### Older streaming components
+
+The earlier Reforged card detects the visitor's platform
 (`src/scripts/download-platform.js`, shared with the classic landing) and
 streams the installer in-page with progress rendered in the button itself
 (`src/scripts/reforged.js`). Streaming needs byte access via fetch, which

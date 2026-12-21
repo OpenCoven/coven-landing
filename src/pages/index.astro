@@ -1,73 +1,99 @@
 ---
-import { ogImage } from '../lib/og.js';
-import '@fontsource/eb-garamond/400.css';
-import '@fontsource/eb-garamond/400-italic.css';
-import '@fontsource/eb-garamond/500.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '@phosphor-icons/web/regular';
-import '../styles/redesign.css';
-
-import ThemeInit from '../components/ThemeInit.astro';
-import PosthogSnippet from '../components/redesign/PosthogSnippet.astro';
-import RedesignNav from '../components/redesign/RedesignNav.astro';
-import RedesignHero from '../components/redesign/RedesignHero.astro';
-import BoardSection from '../components/redesign/BoardSection.astro';
-import Outcomes from '../components/redesign/Outcomes.astro';
-import FinalCta from '../components/redesign/FinalCta.astro';
-import RedesignFooter from '../components/redesign/RedesignFooter.astro';
+import CovenLanding from '../layouts/CovenLanding.astro';
 ---
-
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OpenCoven · Stop being your agents' control plane</title>
-    <meta
-      name="description"
-      content="Coven is a local daemon that coordinates coding agents working in the same repo: claims on surfaces, one shared record, and guards that wait for your yes."
-    />
-    <meta property="og:title" content="OpenCoven · Stop being your agents' control plane" />
-    <meta
-      property="og:description"
-      content="A local daemon coordinating coding agents in one repo: claims on surfaces, one shared record, guards that wait for your yes."
-    />
-    <meta property="og:site_name" content="OpenCoven" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://opencoven.ai/" />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@OpenCvn" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <ThemeInit />
-    <!-- Tells CSS whether motion is allowed before first paint, so the session table's
-         finished frame can be held back only where the script is about to replay it. -->
-    <script is:inline>
-      document.documentElement.dataset.motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduce' : 'ok';
-    </script>
-    <PosthogSnippet />
-  </head>
-  <body>
-    <RedesignNav />
-    <main>
-      <div data-screen-label="Landing v10 product surfaces" data-r="shell" style="min-width: 1140px; background: var(--cv-bg-base); padding-top: 60px">
-        <RedesignHero />
-        <BoardSection />
-        <Outcomes />
-        <FinalCta />
+<CovenLanding home>
+    <section class="hero" id="top" aria-labelledby="headline">
+      <div class="art" aria-hidden="true">
+        <picture>
+          <source media="not all" srcset="/assets/raven-day.webp" data-day="">
+          <source media="(max-width: 800px)" srcset="/assets/raven-compact.webp">
+          <img src="/assets/raven.webp" width="1838" height="856" alt="" fetchpriority="high">
+        </picture>
       </div>
-    </main>
-    <RedesignFooter />
+      <div class="wrap intro">
+        <h1 id="headline">Many agents.<br><em>One codebase.</em></h1>
+        <p>OpenCoven runs AI coding agents in parallel on your machine. Give each a Git worktree and track who’s working on what.</p>
+        <div class="actions">
+          <a class="button primary" href="#get" data-get="">
+            <svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download Cave
+          </a>
+          <a class="button secondary flight" href="https://testflight.apple.com/join/61Dqw8y4" aria-label="Join iOS TestFlight"><img class="mono-logo" src="/logos/apple.svg" alt="" width="20" height="20"><span aria-hidden="true">TestFlight</span></a>
+          <a class="button secondary tour" href="/how-it-works">How it works <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <div class="terminal">
+          <div class="command">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code id="install">npm i -g @opencoven/cli</code>
+            <button type="button" class="icon-button copy" aria-label="Copy CLI install command" title="Copy CLI install command" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg>
+            </button>
+            <span class="copy-status" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section aria-label="Integrations" class="integrations">
+      <div class="wrap compatible">
+        <a class="smallcap" href="https://docs.opencoven.ai/docs/harnesses">Works with</a>
+        <div class="runtime-gallery">
+          <div class="runtimes" id="runtime-list">
+            <a class="claude" href="https://docs.opencoven.ai/docs/harnesses/claude-code">
+              <i aria-hidden="true"></i><span>Claude Code</span>
+              <small><code>claude</code> · Built in</small>
+            </a>
+            <a class="codex" href="https://docs.opencoven.ai/docs/harnesses/codex">
+              <i aria-hidden="true"></i><span>Codex</span>
+              <small><code>codex</code> · Built in</small>
+            </a>
+            <a class="copilot" href="https://docs.opencoven.ai/docs/harnesses/copilot">
+              <i aria-hidden="true"></i><span>GitHub Copilot</span>
+              <small><code>copilot</code> · Built in</small>
+            </a>
+            <a class="gemini" href="https://docs.opencoven.ai/docs/harnesses/custom-adapters#experimental-antigravity-recipe" aria-label="Gemini via Antigravity CLI, agy, experimental adapter">
+              <i aria-hidden="true"></i><span>Gemini</span>
+              <small><code>agy</code> · Experimental</small>
+            </a>
+            <a class="hermes" href="https://github.com/OpenCoven/coven/blob/main/docs/harnesses/hermes.md">
+              <i aria-hidden="true"></i><span>Hermes</span><small>Adapter</small>
+            </a>
+            <a class="openclaw" href="https://github.com/OpenCoven/coven/tree/main/packages/openclaw-coven">
+              <i aria-hidden="true"></i><span>OpenClaw</span><small>Opt-in plugin</small>
+            </a>
+            <a class="opencode" href="https://github.com/OpenCoven/coven/blob/main/docs/harnesses/opencode.md">
+              <i aria-hidden="true"></i><span>OpenCode</span><small>Adapter</small>
+            </a>
+            <a class="ollama" href="https://github.com/OpenCoven/coven-cave/blob/main/docs/local-models.md">
+              <i aria-hidden="true"></i><span>Ollama</span><small>Local · Codex</small>
+            </a>
+            <a class="lmstudio" href="https://github.com/OpenCoven/coven-cave/blob/main/docs/local-models.md">
+              <i aria-hidden="true"></i><span>LM Studio</span><small>Local · Codex</small>
+            </a>
+          </div>
+          <div class="gallery-controls" hidden>
+            <button type="button" aria-label="Previous integrations" aria-controls="runtime-list">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+            </button>
+            <button type="button" class="playback" aria-label="Pause carousel"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+            <button type="button" aria-label="Next integrations" aria-controls="runtime-list">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+            </button>
+            <span class="gallery-status" aria-live="polite" aria-atomic="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <script>
-      import '../scripts/redesign/landing.js';
-    </script>
-  </body>
-</html>
+    <section id="get" class="sheet" aria-labelledby="download-title">
+      <a class="icon-button dismiss" href="#top" aria-label="Close downloads"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></a>
+      <h2 id="download-title">Download Cave</h2>
+      <p>Cave is the desktop app for Coven.</p>
+      <div class="platforms">
+        <a data-art="mac-arm64" href="/download/mac"><span>macOS <small>Apple silicon</small></span><code>.dmg</code><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg></a>
+        <a data-art="mac-x64" href="/download/mac-intel"><span>macOS <small>Intel</small></span><code>.dmg</code><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg></a>
+        <a data-art="win-x64" href="/download/windows"><span>Windows <small>x64</small></span><code>.msi</code><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg></a>
+        <a data-art="linux-amd64" href="/download/linux"><span>Linux <small>x64</small></span><code>.AppImage</code><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg></a>
+      </div>
+      <div class="sources"><a href="https://github.com/OpenCoven/coven-cave/releases/latest">Release &amp; checksums</a></div>
+    </section>
+
+</CovenLanding>

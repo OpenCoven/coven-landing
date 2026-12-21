@@ -1,0 +1,353 @@
+const root = document.documentElement;
+const theme = document.querySelector('.theme');
+function updateTheme() {
+  const dark = root.dataset.theme === 'dark';
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  theme.setAttribute('aria-label', label);
+  theme.title = label;
+  theme.querySelector('use').setAttribute('href', dark ? '#sun' : '#moon');
+  const day = document.querySelector('[data-day]');
+  if (day) day.media = dark ? 'not all' : 'all';
+  theme.hidden = false;
+  document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--paper').trim();
+}
+theme.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  updateTheme();
+});
+updateTheme();
+
+const menu = document.querySelector('[data-nav-menu]');
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+});
+menu.addEventListener('focusout', event => {
+  if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+});
+
+// Native dialogs add focus containment and Escape, while the HTML anchors
+// still reach each sheet if scripting is unavailable.
+function makeDialog(id, trigger) {
+  const sheet = document.getElementById(id);
+  const dialog = document.createElement('dialog');
+  if (typeof dialog.showModal !== 'function') return null;
+  dialog.className = 'dialog';
+  dialog.setAttribute('aria-labelledby', sheet.getAttribute('aria-labelledby'));
+  document.body.append(dialog);
+  dialog.append(sheet);
+  const open = () => {
+    dialog.showModal();
+    sheet.querySelector('.dismiss').focus({ preventScroll: true });
+  };
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    open();
+  });
+  sheet.querySelector('.dismiss').addEventListener('click', event => {
+    event.preventDefault();
+    dialog.close();
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (location.hash === '#' + id) history.replaceState(null, '', location.pathname + location.search);
+    trigger.focus({ preventScroll: true });
+  });
+  const deepLink = () => {
+    if (location.hash === '#' + id && !dialog.open) open();
+  };
+  window.addEventListener('hashchange', deepLink);
+  deepLink();
+  return dialog;
+}
+
+const platform = navigator.platform || navigator.userAgentData?.platform || '';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  if (document.querySelector('.home')) {
+  if (['#board', '#outcomes', '#review'].includes(location.hash)) location.replace('/how-it-works' + location.hash);
+  const copy = document.querySelector('.copy');
+  const status = document.querySelector('.copy-status');
+  const command = document.querySelector('#install');
+  let copyTimer;
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    let success = false;
+    try {
+      await navigator.clipboard.writeText(command.textContent);
+      success = true;
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(command);
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      try { success = document.execCommand('copy'); } catch {}
+      if (success) selection?.removeAllRanges();
+    }
+    status.textContent = success ? 'Copied' : 'Select and copy manually';
+    if (success) copy.querySelector('use').setAttribute('href', '#check');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      status.textContent = '';
+      copy.querySelector('use').setAttribute('href', '#copy-icon');
+    }, success ? 1900 : 4200);
+  });
+
+  // Keep all installers visible. Platform detection only changes their order.
+  const platforms = document.querySelector('.platforms');
+
+  const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+    (/Mac/i.test(platform) && navigator.maxTouchPoints > 1);
+  if (!mobile) {
+    const match = /Win/i.test(platform) ? 'win-x64'
+      : /Linux|X11/i.test(platform) && !/arm|aarch/i.test(platform) ? 'linux-amd64' : null;
+    if (match) {
+      const link = platforms.querySelector('[data-art="' + match + '"]');
+      platforms.prepend(link);
+      link.classList.add('suggested');
+    }
+  }
+  makeDialog('get', document.querySelector('[data-get]'));
+  // Native scrolling, with the final group aligned to the end of the rail.
+  const gallery = document.querySelector('.runtime-gallery');
+  const rail = gallery.querySelector('.runtimes');
+  const controls = gallery.querySelector('.gallery-controls');
+  const tools = Array.from(rail.children);
+  gallery.setAttribute('role','group');
+  gallery.setAttribute('aria-label','Integrations');
+  gallery.setAttribute('aria-roledescription','carousel');
+  gallery.classList.add('enhanced');
+  controls.hidden = false;
+  // Repeat only the visible edge. Keep one accessible link per integration.
+  for(const item of tools.slice(0,4)){
+    const clone=item.cloneNode(true);
+    clone.tabIndex=-1;
+    clone.setAttribute('aria-hidden','true');
+    rail.append(clone);
+  }
+  const toggle=controls.querySelector('.playback');
+  const statusText=controls.querySelector('.gallery-status');
+  const count=tools.length;
+  let pos=0,width=0,velocity=0,target=null,pointer=null,hover=false;
+  let paused=reduced.matches,frame=0,last=0,hold=0,suppress=false;
+  const wrap=x=>((x%count)+count)%count;
+  function paint(){
+    if(width) rail.scrollLeft=wrap(pos)*width;
+  }
+  function wake(){
+    if(!frame&&!document.hidden&&width&&!pointer) frame=requestAnimationFrame(tick);
+  }
+  function tick(now){
+    frame=0;
+    const dt=Math.min(.05,(now-last)/1000);
+    last=now;
+    if(pointer||!width||document.hidden)return;
+    if(target!==null){
+      pos+=(target-pos)*(1-Math.exp(-12*dt));
+      if(Math.abs(target-pos)<.001){pos=target;target=null;}
+    }else if(Math.abs(velocity)>.035){
+      pos+=velocity*dt;
+      velocity*=Math.exp(-4.6*dt);
+      if(Math.abs(velocity)<=.035){target=Math.round(pos);velocity=0;}
+    }else{
+      if(paused||hover||(gallery.querySelector(':focus-visible') && !toggle.matches(':focus-visible'))||now<hold){
+        if(now<hold&&!paused&&!hover)wake();
+        return;
+      }
+      pos+=dt*.19*Math.min(1,(now-hold)/850);
+    }
+    paint();wake();
+  }
+  function resumeAfter(ms=650){hold=performance.now()+ms;wake();}
+  function setPaused(value){
+    paused=value;
+    velocity=0;target=null;
+    toggle.setAttribute('aria-label',paused?'Play carousel':'Pause carousel');
+    toggle.querySelector('path').setAttribute('d',paused?'M7 4l12 8-12 8Z':'M8 5v14M16 5v14');
+    if(!paused)resumeAfter(0);
+  }
+  toggle.addEventListener('click',()=>{
+    setPaused(!paused);
+    if(!paused && !toggle.matches(':focus-visible')) toggle.blur();
+  });
+  reduced.addEventListener('change',()=>setPaused(reduced.matches));
+  setPaused(paused);
+  new ResizeObserver(()=>{
+    width=tools[0].getBoundingClientRect().width;
+    paint();wake();
+  }).observe(rail);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resumeAfter();});
+  gallery.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true;});
+  gallery.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hover=false;resumeAfter();}});
+  gallery.addEventListener('focusout',()=>resumeAfter());
+  rail.addEventListener('dragstart',e=>e.preventDefault());
+  rail.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary||e.button!==0||!width)return;
+    suppress=false;
+    velocity=0;target=null;
+    pointer={id:e.pointerId,x:e.clientX,time:e.timeStamp,drag:false};
+  });
+  window.addEventListener('pointermove',e=>{
+    if(pointer?.id!==e.pointerId)return;
+    const dx=pointer.x-e.clientX;
+    if(!pointer.drag){
+      if(Math.abs(dx)<6)return;
+      pointer.drag=true;suppress=true;
+      rail.setPointerCapture(e.pointerId);
+      rail.classList.add('dragging');
+    }
+    const speed=dx/width*1000/Math.max(8,e.timeStamp-pointer.time);
+    velocity=Math.max(-7,Math.min(7,.62*velocity+.38*speed));
+    pos+=dx/width;
+    pointer.x=e.clientX;pointer.time=e.timeStamp;
+    paint();
+  });
+  function release(e){
+    if(pointer?.id!==e.pointerId)return;
+    if(pointer.drag){
+      if(e.timeStamp-pointer.time>90||e.type==='pointercancel'||reduced.matches)velocity=0;
+      if(reduced.matches){pos=Math.round(pos);paint();}
+      else if(Math.abs(velocity)<=.035)target=Math.round(pos);
+      rail.classList.remove('dragging');
+      setTimeout(()=>{suppress=false;},0);
+    }
+    pointer=null;resumeAfter(2400);
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(type,release);
+  rail.addEventListener('click',e=>{if(suppress&&e.detail){e.preventDefault();e.stopPropagation();}},true);
+  function moveTo(index){
+    velocity=0;
+    if(reduced.matches){pos=index;target=null;paint();}
+    else target=index;
+    statusText.textContent=tools[wrap(index)].querySelector('span').textContent;
+    resumeAfter(2600);
+  }
+  controls.querySelectorAll('button:not(.playback)').forEach((button,i)=>{
+    button.addEventListener('click',()=>moveTo(Math.round(target??pos)+(i?1:-1)));
+  });
+  rail.addEventListener('focusin',e=>{
+    if(!e.target.matches(':focus-visible'))return;
+    const index=tools.indexOf(e.target);
+    if(index<0)return;
+    velocity=0;target=null;pos=index;paint();
+  });
+  rail.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+    e.preventDefault();
+    const index=e.key==='Home'?0:e.key==='End'?count-1:wrap(tools.indexOf(e.target)+(e.key==='ArrowLeft'?-1:1));
+    tools[index].focus({preventScroll:true});
+  });
+  resumeAfter(1600);
+} else {
+  const reviewLink = document.querySelector('[data-review]');
+  const review = makeDialog('review', reviewLink);
+  // This example only changes the current document. It never sends a decision.
+  if (review) {
+    review.querySelector('.buttons').hidden = false;
+    const choices = review.querySelectorAll('[data-choice]');
+    choices.forEach(button => button.addEventListener('click', () => {
+      const next = button.dataset.choice;
+      const pending = next === 'Pending review';
+      document.querySelectorAll('.decision').forEach(label => { label.textContent = next; });
+      reviewLink.textContent = pending ? 'Review change' : 'View decision';
+      choices.forEach(choice => {
+        choice.hidden = (choice.dataset.choice === 'Pending review') === pending;
+      });
+      review.querySelector(".buttons button:not([hidden])").focus();
+      review.querySelector(".notice").setAttribute("role","status");
+      rise(review.querySelector(".notice"));
+    }));
+  }
+
+  function rise(el, delay = 0) {
+    el.getAnimations().forEach(animation => animation.cancel());
+    if (!reduced.matches) el.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],
+      {duration:380,delay,fill:'backwards',easing:'cubic-bezier(.2,.7,.2,1)'});
+  }
+  document.querySelector('.journey').hidden = false;
+  const steps = [...document.querySelectorAll('.journey button')];
+  const example = document.querySelector('#outcomes');
+  const advance = example.querySelector('#advance');
+  const note = example.querySelector('.stage-note');
+  const labels = [
+    ['hexi/ui','sage/docs'], ['Claim active','Claim refused'], ['Proposed','No edits']
+  ];
+  let current;
+  function showStage(index) {
+    current = index;
+    steps.forEach((step,i)=>{
+      if(i===index) step.setAttribute('aria-current','step');
+      else step.removeAttribute('aria-current');
+      step.classList.toggle('past',i<index);
+    });
+    document.querySelector('.track i').style.transform='scaleX('+(index/2)+')';
+    document.querySelectorAll('.proof a').forEach((link,i)=>link.hidden=i!==index);
+    example.querySelector('.example-tag').textContent='Demo · '+(index+1)+' of 3';
+    const scene=example.querySelector('.scene');
+    scene.textContent=['Each agent gets its own Git worktree.','Hexi claims the issue. Sage waits.','Hexi proposes a change. You decide.'][index];
+    rise(scene);
+    example.dataset.stage=index;
+    if(!reduced.matches) example.querySelectorAll('.portrait').forEach((avatar,i)=>{
+      avatar.animate([{transform:'translateX(-8px)',opacity:.65},{transform:'none',opacity:1}],
+        {duration:480,delay:i*135,easing:'cubic-bezier(.18,.8,.2,1)',fill:'backwards'});
+    });
+    example.querySelectorAll('.result').forEach((result,i) => {
+      const symbol = index === 0 ? 'branch' : index === 1 ? ['check','close'][i] : ['file','folder'][i];
+      result.querySelector('use').setAttribute('href','#'+symbol);
+      const value = document.createElement(index ? 'span' : 'code');
+      value.textContent = labels[index][i];
+      result.lastChild.replaceWith(value);
+      rise(result,100+i*130);
+      const path = result.querySelector('i');
+      if (!reduced.matches) path.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:360,delay:i*130,fill:'backwards'});
+    });
+    note.hidden = advance.hidden = index === 2;
+    reviewLink.hidden = reviewLink.previousElementSibling.hidden = index !== 2;
+    note.textContent = ['Two worktrees','One active claim',''][index];
+    advance.textContent = ['Claim issue →','See proposal →',''][index];
+    rise(example.querySelector('.review-row'));
+  }
+  steps.forEach((step,i) => step.addEventListener('click',event=>{
+    event.preventDefault();
+    showStage(i);
+  }));
+  advance.addEventListener('click',()=>{
+    showStage(current+1);
+    if (current === 2) reviewLink.focus({preventScroll:true});
+  });
+  showStage(['#review','#outcomes'].includes(location.hash)?2:0);
+  window.addEventListener('hashchange',()=>{
+    if (['#review','#outcomes'].includes(location.hash)) showStage(2);
+  });
+  if (review) {
+    const trial = review.querySelector('.try');
+    trial.hidden = false;
+    const keys = [...trial.querySelectorAll('button')];
+    if(!/Mac|iPhone|iPad/.test(platform)) keys[1].querySelector('kbd').textContent='Ctrl';
+    function preview(index) {
+      keys.forEach((key,i)=>key.setAttribute('aria-pressed',String(i===index)));
+      const output = trial.querySelector('output');
+      output.textContent = index ? 'Send message' : 'New line';
+      rise(output);
+    }
+    keys.forEach((key,i)=>key.addEventListener('click',()=>preview(i)));
+    trial.addEventListener('keydown',event=>{
+      if(event.key==='Enter' && (event.metaKey || event.ctrlKey)){
+        event.preventDefault();
+        preview(1);
+      }
+    });
+    preview(0);
+    review.querySelector('.notice').setAttribute('role','status');
+  }
+}
