@@ -660,3 +660,21 @@ html:has(.dialog[open]) { overflow-y: hidden }
   .home .intro {padding-block:.5rem}
   .home .actions {margin-top:.6rem}
 }
+
+/* Keep the shared issue visible across the claim and review steps. */
+.owner {margin-left:auto;font-size:.82rem;font-weight:500;color:var(--ink)}
+.handoff {margin:0 1.6rem;border-top:1px solid var(--rule);display:grid;align-items:center;min-height:5.3rem}
+.event {display:flex;align-items:center;gap:.8rem;padding:.9rem 0;color:var(--body);font-size:.91rem;line-height:1.55}
+.event .icon {flex:none}
+.change {justify-content:space-between;flex-wrap:wrap}
+.change div {display:flex;align-items:center;gap:.65rem}
+.change kbd {font:inherit;font-size:.84rem;border:1px solid var(--outline);border-radius:6px;padding:.18rem .56rem;background:var(--raised);box-shadow:inset 0 1px #ffffff0c,0 2px 0 var(--well)}
+.change kbd:first-child {text-decoration:line-through;color:var(--quiet)}
+.change kbd:last-child {color:var(--ink)}
+#outcomes[data-stage="1"] .familiar:last-child .result i {transform:scaleX(.3)}
+@media(max-width:32rem){
+  .handoff {margin-inline:1rem;min-height:6.5rem}
+  .event {font-size:.85rem;gap:.55rem}
+  .owner {width:100%;margin-top:.2rem}
+  #outcomes .scene {min-height:4.7rem}
+}

@@ -326,6 +326,7 @@ if (document.querySelector('.home')) {
   ];
   let current;
   function showStage(index) {
+    const forward = index === current + 1;
     current = index;
     steps.forEach((step,i)=>{
       if(i===index) step.setAttribute('aria-current','step');
@@ -336,28 +337,47 @@ if (document.querySelector('.home')) {
     document.querySelectorAll('.proof a').forEach((link,i)=>link.hidden=i!==index);
     example.querySelector('.example-tag').textContent='Demo · '+(index+1)+' of 3';
     const scene=example.querySelector('.scene');
-    scene.textContent=['Each agent gets its own Git worktree.','Hexi claims the issue. Sage waits.','Hexi proposes a change. You decide.'][index];
+    scene.textContent = [
+      'Two worktrees. One open issue.',
+      'Hexi claims the issue first.',
+      'You decide whether to accept the fix.'
+    ][index];
     rise(scene);
-    example.dataset.stage=index;
-    if(!reduced.matches) example.querySelectorAll('.portrait').forEach((avatar,i)=>{
-      avatar.animate([{transform:'translateX(-8px)',opacity:.65},{transform:'none',opacity:1}],
-        {duration:480,delay:i*135,easing:'cubic-bezier(.18,.8,.2,1)',fill:'backwards'});
-    });
+    example.dataset.stage = index;
+    const owner = example.querySelector('.owner');
+    owner.textContent = index ? 'Claimed by Hexi' : 'Unclaimed';
+    if (index === 1) rise(owner, forward ? 230 : 0);
+
+    // Hold the issue and portraits in place while the evidence changes.
+    const events = example.querySelectorAll('.event');
+    events[2].querySelector('kbd:last-child').textContent = /Mac|iPhone|iPad/.test(platform) ? '⌘ + Enter' : 'Ctrl + Enter';
+    events.forEach((event, i) => { event.hidden = i !== index; });
+    rise(events[index], forward ? 470 : 0);
+    if (index === 2) rise(events[index].querySelector('kbd:last-child'), forward ? 670 : 100);
     example.querySelectorAll('.result').forEach((result,i) => {
       const symbol = index === 0 ? 'branch' : index === 1 ? ['check','close'][i] : ['file','folder'][i];
       result.querySelector('use').setAttribute('href','#'+symbol);
       const value = document.createElement(index ? 'span' : 'code');
       value.textContent = labels[index][i];
       result.lastChild.replaceWith(value);
-      rise(result,100+i*130);
+      // The first claim lands before the duplicate is refused.
+      const delay = forward && index === 1 ? i * 290 : 0;
+      rise(result, delay);
       const path = result.querySelector('i');
-      if (!reduced.matches) path.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:360,delay:i*130,fill:'backwards'});
+      path.getAnimations().forEach(animation => animation.cancel());
+      path.style.transformOrigin = index === 1 && i === 1 ? 'right' : 'left';
+      if (!reduced.matches && forward) {
+        const refused = index === 1 && i === 1;
+        path.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' },
+          { transform: refused ? 'scaleX(.3)' : 'scaleX(1)' }],
+          { duration: 460, delay, fill: 'backwards', easing: 'ease-out' });
+      }
     });
     note.hidden = advance.hidden = index === 2;
     reviewLink.hidden = reviewLink.previousElementSibling.hidden = index !== 2;
-    note.textContent = ['Two worktrees','One active claim',''][index];
-    advance.textContent = ['Claim issue →','See proposal →',''][index];
-    rise(example.querySelector('.review-row'));
+    note.textContent = ['No owner yet','One active claim',''][index];
+    advance.textContent = ['Try both claims →','See Hexi’s fix →',''][index];
+    rise(example.querySelector('.review-row'), forward ? 550 : 0);
   }
   steps.forEach((step,i) => step.addEventListener('click',event=>{
     event.preventDefault();

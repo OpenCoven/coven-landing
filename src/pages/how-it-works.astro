@@ -15,11 +15,11 @@ import CovenLanding from '../layouts/CovenLanding.astro';
       <article class="example" aria-label="Illustrative session" id="outcomes">
         <div class="example-head">
           <span><svg class="icon" aria-hidden="true"><use href="#folder"/></svg><code>~/dev/opencoven</code></span>
-          <span class="example-tag">Demo · 1 of 3</span>
+          <span class="example-tag">Demo · 2 of 3</span>
         </div>
-        <div class="scene" role="status">Hexi claims the issue. Sage waits.</div>
-        <div class="record" aria-live="polite">
-          <div class="record-label"><svg class="icon" aria-hidden="true"><use href="#branch"/></svg><code>issue-42</code><span>Composer shortcuts</span></div>
+        <div class="scene" role="status">Hexi claims the issue first.</div>
+        <div class="record">
+          <div class="record-label"><svg class="icon" aria-hidden="true"><use href="#branch"/></svg><code>issue-42</code><span>Composer shortcuts</span><strong class="owner">Claimed by Hexi</strong></div>
           <div class="familiar">
             <div class="portrait fox" aria-hidden="true"></div>
             <div><h3>Hexi</h3><span>Claude Code</span></div>
@@ -29,6 +29,20 @@ import CovenLanding from '../layouts/CovenLanding.astro';
             <div class="portrait owl" aria-hidden="true"></div>
             <div><h3>Sage</h3><span>Codex</span></div>
             <span class="result"><i aria-hidden="true"></i><svg class="icon" aria-hidden="true"><use href="#close"/></svg>Claim refused</span>
+          </div>
+        </div>
+        <div class="handoff">
+          <div hidden class="event">
+            <svg class="icon" aria-hidden="true"><use href="#branch"/></svg>
+            <span>Separate checkouts keep edits apart. Both agents can still pick the same issue.</span>
+          </div>
+          <div class="event">
+            <svg class="icon" aria-hidden="true"><use href="#check"/></svg>
+            <span>Coven refuses Sage’s duplicate claim. Hexi can now propose a fix for you to review.</span>
+          </div>
+          <div hidden class="event change">
+            <span>Hexi’s proposed send shortcut</span>
+            <div><kbd>Enter</kbd><span aria-hidden="true"> → </span><kbd>Ctrl + Enter</kbd></div>
           </div>
         </div>
         <div class="review-row">

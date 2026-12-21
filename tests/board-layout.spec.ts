@@ -7,12 +7,19 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 850 });
     await page.goto('/how-it-works/');
     const example = page.getByRole('article', { name: 'Illustrative session' });
-    await expect(example).toContainText('issue-42');
+    const issue = example.locator('.record-label');
+    await expect(issue).toContainText('issue-42');
+    await expect(issue).toContainText('Unclaimed');
+    await expect(example.locator('.event:visible')).toContainText('same issue');
     await expect(example.locator('.result')).toHaveText(['hexi/ui', 'sage/docs']);
     await page.locator('#advance').press('Enter');
     await expect(example.locator('.result')).toHaveText(['Claim active', 'Claim refused']);
+    await expect(issue).toContainText('Claimed by Hexi');
+    await expect(example.locator('.event:visible')).toContainText('duplicate claim');
     await expect(page.locator('.proof a:visible')).toHaveText('Claim rules');
     await page.locator('#advance').press('Enter');
+    await expect(issue).toContainText('Claimed by Hexi');
+    await expect(example.locator('.event:visible kbd')).toHaveText(['Enter', /(Ctrl|⌘) . Enter/]);
     await expect(example.locator('.decision')).toHaveText('Pending review');
     await expect(page.locator('.journey [aria-current]')).toContainText('Review');
     await expect(page.locator('.proof a:visible')).toHaveText('Review guide');
@@ -50,3 +57,23 @@ for (const [action, state] of [['Accept change', 'Accepted'], ['Request changes'
     expect(writes).toEqual([]);
   });
 }
+
+test('rapid step changes leave one visible outcome and preserve the decision', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/how-it-works/');
+  const steps = page.locator('.journey button');
+  await steps.nth(1).click();
+  await steps.nth(2).click();
+  await steps.first().click();
+  await expect(page.locator('.owner')).toHaveText('Unclaimed');
+  await expect(page.locator('.event:visible')).toHaveCount(1);
+  await steps.nth(2).click();
+  await page.locator('[data-review]').click();
+  await page.getByRole('button', { name: 'Accept change' }).click();
+  await page.keyboard.press('Escape');
+  await steps.nth(1).click();
+  await expect(page.locator('.event:visible')).toContainText('duplicate claim');
+  await steps.nth(2).click();
+  await expect(page.locator('.review-row .decision')).toHaveText('Accepted');
+  await expect(page.locator('.change')).toBeVisible();
+});

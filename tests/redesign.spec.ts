@@ -108,7 +108,7 @@ test('how-it-works renders with its own head and no template bindings', async ({
   await page.goto('/how-it-works/');
   await expect(page).toHaveTitle(/How it works/);
   await expect(page.locator('main')).toBeAttached();
-  await expect(page.locator('.scene', { hasText: 'own Git worktree' })).toBeAttached();
+  await expect(page.locator('.scene', { hasText: 'Two worktrees' })).toBeAttached();
 });
 
 test('privacy table remains keyboard accessible on narrow screens', async ({ page }) => {
