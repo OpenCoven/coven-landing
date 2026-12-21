@@ -762,3 +762,17 @@ html:has(.dialog[open]) { overflow-y: hidden }
   .home #board .result .icon {width:.9rem}
   .home #board .handoff {min-height:5.8rem}
 }
+@media(max-width:45rem) and (max-height:610px) {
+  .home #board {padding-block:.25rem}
+  .home #board .example-head {display:none}
+  .home #board .journey {margin:.5rem auto}
+  .home #board .scene {min-height:3.3rem;font-size:1.25rem;padding-top:.4rem}
+  .home #board .record {padding-top:.25rem}
+  .home #board .record-label {padding-bottom:0}
+  .home #board .familiar {padding-block:.28rem}
+  .home #board .event {padding-block:.35rem}
+  .home #board .handoff {min-height:4.6rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  .deck-meter i,.home .journey button,.home .journey .track i {transition:none}
+}

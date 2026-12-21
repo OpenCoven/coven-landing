@@ -346,7 +346,7 @@ if (document.querySelector("#board")) {
       step.classList.toggle('past',i<index);
     });
     document.querySelector('.track i').style.transform='scaleX('+(index/2)+')';
-    document.querySelectorAll('.proof a').forEach((link,i)=>link.hidden=i!==index);
+    document.querySelectorAll('.proof .ref').forEach((link,i)=>link.hidden=i!==index);
     example.querySelector('.example-tag').textContent='Demo · '+(index+1)+' of 3';
     const scene=example.querySelector('.scene');
     scene.textContent = [
