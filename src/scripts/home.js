@@ -148,7 +148,7 @@ if (document.querySelector('.home')) {
       const link = platforms.querySelector('[data-art="' + selected + '"]');
       platforms.prepend(link);
       link.classList.add('suggested');
-      primary.href = link.href;
+      primary.setAttribute('href', link.getAttribute('href'));
       primary.querySelector('span').textContent = selected === 'win-x64' ? 'Download for Windows' : 'Download for Linux';
       picker.hidden = false;
     } else {

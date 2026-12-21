@@ -648,3 +648,15 @@ html:has(.dialog[open]) { overflow-y: hidden }
   }
 }
 @media(prefers-reduced-motion:reduce){.home .art picture::after{transition:none}}
+@media (max-width:45rem) {
+  .home .flight span {left:auto;right:0;transform:translateY(4px)}
+  .home .flight:is(:hover,:focus-visible) span {transform:none}
+}
+@media (max-width:23rem) {
+  .home .actions .primary svg:first-child {display:none}
+  .home .actions {grid-template-columns:minmax(0,1fr) 44px}
+}
+@media (max-height:41rem) and (max-width:45rem) {
+  .home .intro {padding-block:.5rem}
+  .home .actions {margin-top:.6rem}
+}
