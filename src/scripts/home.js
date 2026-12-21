@@ -73,7 +73,7 @@ function makeDialog(id, trigger) {
 
 const platform = navigator.platform || navigator.userAgentData?.platform || '';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (document.querySelector('.home')) {
+if (document.querySelector('.home')) {
   if (['#board', '#outcomes', '#review'].includes(location.hash)) location.replace('/how-it-works' + location.hash);
   const copy = document.querySelector('.copy');
   const status = document.querySelector('.copy-status');

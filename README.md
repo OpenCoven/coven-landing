@@ -62,7 +62,7 @@ tests/          Playwright suite                 (redesign.spec.ts)
 The homepage and `/how-it-works` share `src/layouts/CovenLanding.astro`, `src/styles/home.css` and
 `src/scripts/home.js`. The review example is illustrative. Decisions live
 only in the current page. No session data is fetched. The homepage uses
-four Latin font faces from the existing Fontsource dependencies. The
+four font styles from the existing Fontsource dependencies. The
 older redesign modules still support secondary pages.
 
 The raven plates and familiar portraits are original generated illustrations.
