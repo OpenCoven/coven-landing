@@ -2,77 +2,78 @@ import { test, expect } from '@playwright/test';
 
 test.use({ reducedMotion: 'reduce' });
 
-test('taller board and expanded inspector contents do not need inner scrolling', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
-  const board = page.locator('[data-board]');
-  const box = await board.boundingBox();
-  expect(box!.height).toBeGreaterThanOrEqual(590);
-  expect(box!.height).toBeLessThanOrEqual(630);
-  const row = page.locator('[data-panel="sessions"] [data-row][data-proj="opencoven"]').first();
-  await expect(row).toHaveAttribute('data-fam', 'Hexi');
-  await row.locator('[data-cell-btn="profile"]').click();
-  const profile = page.locator('[data-win="profile"]');
-  await expect(profile).toBeVisible();
-  const scrolling = () => profile.evaluate(el => [el, ...el.querySelectorAll('*')].filter(node => {
-    const element = node as HTMLElement;
-    const style = getComputedStyle(element);
-    return element.clientHeight > 0 && element.getClientRects().length && /auto|scroll/.test(style.overflowY) && element.scrollHeight > element.clientHeight + 1;
-  }).length);
-  await expect.poll(scrolling).toBe(0);
-  const project = profile.locator('[data-proj-toggle]').first();
-  await project.click();
-  await expect(project).toHaveAttribute('aria-expanded', 'true');
-  await expect.poll(scrolling).toBe(0);
-  expect(await profile.locator('[data-wp-projects]').evaluate(el => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
+for (const width of [320, 390, 768, 1024, 1440]) {
+  test(`issue scope and evidence remain readable at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto('/how-it-works/');
+    const example = page.getByRole('article', { name: 'Illustrative session' });
+    const issue = example.locator('.record-label');
+    await expect(issue).toContainText('issue-42');
+    await expect(issue).toContainText('Unclaimed');
+    await expect(example.locator('.event:visible')).toContainText('same issue');
+    await expect(example.locator('.result')).toHaveText(['hexi/ui', 'sage/docs']);
+    await page.locator('#advance').press('Enter');
+    await expect(example.locator('.result')).toHaveText(['Claim active', 'Claim refused']);
+    await expect(issue).toContainText('Claimed by Hexi');
+    await expect(example.locator('.event:visible')).toContainText('duplicate claim');
+    await expect(page.locator('.proof a:visible')).toHaveText('Claim rules');
+    await page.locator('#advance').press('Enter');
+    await expect(issue).toContainText('Claimed by Hexi');
+    await expect(example.locator('.event:visible kbd')).toHaveText(['Enter', /(Ctrl|⌘) . Enter/]);
+    await expect(example.locator('.decision')).toHaveText('Pending review');
+    await expect(page.locator('.journey [aria-current]')).toContainText('Review');
+    await expect(page.locator('.proof a:visible')).toHaveText('Review guide');
+    await example.getByRole('link', { name: 'Review change' }).press('Enter');
+    const dialog = page.getByRole('dialog', { name: 'Composer shortcuts' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText('ui/composer/shortcuts.ts');
+    await expect(dialog).toContainText('Mod+Enter');
+    for (const surface of [example, dialog]) {
+      expect(await surface.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    }
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(example.getByRole('link')).toBeFocused();
+  });
+}
+
+for (const [action, state] of [['Accept change', 'Accepted'], ['Request changes', 'Changes requested']]) {
+  test(`${state} is reversible, independent of ownership, and local`, async ({ page }) => {
+    await page.goto('/how-it-works/#outcomes');
+    const writes: string[] = [];
+    page.on('request', request => {
+      if (request.method() !== 'GET') writes.push(request.url());
+    });
+    await page.getByRole('link', { name: 'Review change' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toContainText('Demo only');
+    await dialog.getByRole('button', { name: action }).click();
+    await expect(page.locator('.review-row .decision')).toHaveText(state);
+    await dialog.getByRole('link', { name: 'Close review' }).click();
+    await expect(page.locator('.result')).toHaveText(['Proposed', 'No edits']);
+    await page.getByRole('link', { name: 'View decision' }).click();
+    await dialog.getByRole('button', { name: 'Reset example' }).click();
+    await expect(page.locator('.review-row .decision')).toHaveText('Pending review');
+    expect(writes).toEqual([]);
+  });
+}
+
+test('rapid step changes leave one visible outcome and preserve the decision', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/how-it-works/');
+  const steps = page.locator('.journey button');
+  await steps.nth(1).click();
+  await steps.nth(2).click();
+  await steps.first().click();
+  await expect(page.locator('.owner')).toHaveText('Unclaimed');
+  await expect(page.locator('.event:visible')).toHaveCount(1);
+  await steps.nth(2).click();
+  await page.locator('[data-review]').click();
+  await page.getByRole('button', { name: 'Accept change' }).click();
+  await page.keyboard.press('Escape');
+  await steps.nth(1).click();
+  await expect(page.locator('.event:visible')).toContainText('duplicate claim');
+  await steps.nth(2).click();
+  await expect(page.locator('.review-row .decision')).toHaveText('Accepted');
+  await expect(page.locator('.change')).toBeVisible();
 });
-
-for (const width of [320, 1440]) {
-  test(`detail views reflow without nested scroll areas at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
-    for (const kind of ['profile', 'surface', 'state', 'diff']) {
-      const cell = page.locator('[data-panel="sessions"] [data-row][data-proj="opencoven"]').first().locator(`[data-cell-btn="${kind}"]`);
-      await cell.click();
-      const win = page.locator(`[data-win="${kind}"]`);
-      await expect(win).toBeVisible();
-      const assertNoScroll = async () => {
-        const scrolling = await win.evaluate(el => [el, ...el.querySelectorAll('*')].filter(node => {
-          const element = node as HTMLElement;
-          const style = getComputedStyle(element);
-          return element.clientHeight > 0 && element.getClientRects().length && /auto|scroll/.test(style.overflowY) && element.scrollHeight > element.clientHeight + 1;
-        }).length);
-        expect(scrolling).toBe(0);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      };
-      await assertNoScroll();
-      for (const tab of await win.locator('[data-wp-tab]:visible').all()) {
-        await tab.click();
-        await assertNoScroll();
-      }
-      await win.locator('[data-win-close]').click();
-    }
-  });
-}
-
-for (const reducedMotion of ['reduce', 'no-preference'] as const) {
-  test(`project rail keeps its space after returning and resizing with ${reducedMotion} motion`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion });
-    await page.setViewportSize({ width: 800, height: 900 });
-    await page.goto('/');
-    const cell = page.locator('[data-panel="sessions"] [data-row][data-proj="opencoven"]').first().locator('[data-cell-btn="profile"]');
-    await cell.click();
-    const profile = page.locator('[data-win="profile"]');
-    await expect(profile).toBeVisible();
-    await profile.locator('[data-win-close]').click();
-    for (const width of [800, 320, 800]) {
-      await page.setViewportSize({ width, height: 900 });
-      await expect.poll(() => page.locator('[data-view="board"]').evaluate(board => {
-        const rail = board.querySelector('[data-r="rail"]')!.getBoundingClientRect();
-        const sessions = board.querySelector('[data-panel="sessions"]')!.getBoundingClientRect();
-        const projects = [...board.querySelectorAll('[data-board-proj]')].map(el => el.getBoundingClientRect());
-        return projects.every(box => box.bottom <= rail.bottom + 1) && rail.bottom <= sessions.top + 1;
-      })).toBe(true);
-    }
-  });
-}
