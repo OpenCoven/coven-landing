@@ -216,17 +216,24 @@ test.describe('mobile walkthrough', () => {
       await page.goto('/');
       const meter = page.getByRole('progressbar', {name:'Page progress'});
       await expect(meter).toHaveAttribute('aria-valuenow','1');
-      await page.locator('.scroll-cue').tap();
+      // Tap actual screen coordinates so automation cannot reposition the
+      // sticky panel via scrollIntoView before dispatching a touch.
+      const tap = async (selector: string) => {
+        const target = page.locator(selector);
+        await expect(target).toBeInViewport({ratio:1});
+        const box = (await target.boundingBox())!;
+        await page.touchscreen.tap(box.x + box.width/2, box.y + box.height/2);
+      };
+      await tap('.scroll-cue');
       for (const stage of [2,3,4]) {
         await expect(meter).toHaveAttribute('aria-valuenow',String(stage));
-        const button = page.locator(stage === 4 ? '[data-review]' : '#advance');
-        await expect(button).toBeInViewport({ratio:1});
+
         expect(await page.locator('main').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
-        await button.tap();
+        await tap(stage === 4 ? '[data-review]' : '#advance');
       }
       await expect(page.getByRole('dialog')).toBeVisible();
       await page.getByRole('link',{name:'Close review'}).tap();
-      await page.locator('.back-top').tap();
+      await tap('.back-top');
       await expect(meter).toHaveAttribute('aria-valuenow','1');
       await expect(page.locator('[data-get]')).toBeInViewport();
     });
