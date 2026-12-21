@@ -65,15 +65,37 @@ test.describe('without JavaScript', () => {
   });
 });
 
-test('theme toggle flips data-theme and persists', async ({ page }) => {
+test('appearance follows system changes until explicitly overridden on either route', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
   const html = page.locator('html');
-  const before = await html.getAttribute('data-theme');
-  await page.locator('[data-action="toggleTheme"]').first().click();
-  const after = await html.getAttribute('data-theme');
-  expect(after).not.toBe(before);
+  const theme = page.getByRole('combobox', { name: 'Appearance' });
+  await expect(theme).toHaveValue('system');
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await theme.selectOption('light');
+  await expect(page.locator('[data-day]')).toHaveAttribute('media', 'all');
+  await page.locator('.tour').click();
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await theme.selectOption('dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await theme.selectOption('system');
+  await expect(html).toHaveAttribute('data-theme', 'light');
   await page.reload();
-  await expect(html).toHaveAttribute('data-theme', after);
+  await expect(theme).toHaveValue('system');
+});
+
+test('the raven tint is confined to the artwork', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const picture = page.locator('.art picture');
+  const opacity = () => picture.evaluate(el => getComputedStyle(el, '::after').opacity);
+  await page.mouse.move(960, 285);
+  await expect.poll(opacity).toBe('0.58');
+  await page.locator('.tour').hover();
+  await expect.poll(opacity).toBe('0');
 });
 
 test('homepage omits the footer and keeps legal routes available', async ({ page }) => {

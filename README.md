@@ -79,6 +79,10 @@ below).
 
 ## Download pipeline
 
+The desktop action links directly to a detected x64 Windows or Linux installer.
+The adjacent arrow exposes all targets. macOS, mobile and uncertain platforms
+open the chooser first because MacIntel alone cannot identify the chip.
+
 The homepage picker links directly to the stable `/download/:platform`
 resolver for all four desktop installers, with iOS beta and the GitHub
 release record listed separately. Progress and cancellation live in the

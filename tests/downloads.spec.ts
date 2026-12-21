@@ -4,7 +4,9 @@ for (const [platform, first] of [['Win32', 'windows'], ['Linux x86_64', 'linux']
   test(`picker prioritizes ${platform} and retains all installers`, async ({ page }) => {
     await page.addInitScript(value => Object.defineProperty(navigator, 'platform', { get: () => value }), platform);
     await page.goto('/');
-    const trigger = page.getByRole('link', { name: 'Download Cave' });
+    const primary = page.locator('[data-get]');
+    await expect(primary).toHaveAttribute('href', first === 'mac' ? '#get' : '/download/' + first);
+    const trigger = first === 'mac' ? primary : page.locator('.picker');
     await trigger.press('Enter');
     const picker = page.getByRole('dialog', { name: 'Download Cave' });
     const choices = picker.locator('[data-art]');
@@ -20,6 +22,7 @@ for (const [platform, first] of [['Win32', 'windows'], ['Linux x86_64', 'linux']
 }
 
 test('the native download preserves the received installer bytes', async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'platform', { get: () => 'Linux x86_64' }));
   const payload = Buffer.alloc(4096, 7);
   await page.route('**/download/linux', route => route.fulfill({
     contentType: 'application/octet-stream',
@@ -27,9 +30,9 @@ test('the native download preserves the received installer bytes', async ({ page
     body: payload,
   }));
   await page.goto('/');
-  await page.locator('[data-get]').click();
+  await expect(page.locator('[data-get]')).toHaveAttribute('href', '/download/linux');
   const pending = page.waitForEvent('download');
-  await page.locator('[data-art="linux-amd64"]').click();
+  await page.locator('[data-get]').click();
   const download = await pending;
   expect(await download.failure()).toBeNull();
   const stream = await download.createReadStream();
@@ -48,3 +51,15 @@ test('a resolver handoff navigates to release information', async ({ page }) => 
   await page.locator('[data-art="linux-amd64"]').click();
   await expect(page).toHaveURL(/\/release-info$/);
 });
+
+for (const platform of ['Linux aarch64', 'iPhone', 'Unknown']) {
+  test(`no architecture guess on ${platform}`, async ({ page }) => {
+    await page.addInitScript(value => Object.defineProperty(navigator, 'platform', { get: () => value }), platform);
+    await page.goto('/');
+    await expect(page.locator('[data-get]')).toHaveAttribute('href', '#get');
+    await page.locator('[data-get]').click();
+    await expect(page.locator('.platforms a')).toHaveCount(4);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-get]')).toBeFocused();
+  });
+}

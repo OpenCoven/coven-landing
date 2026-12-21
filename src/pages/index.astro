@@ -14,11 +14,16 @@ import CovenLanding from '../layouts/CovenLanding.astro';
         <h1 id="headline">Many agents.<br><em>One codebase.</em></h1>
         <p>OpenCoven runs AI coding agents in parallel on your machine. Give each a Git worktree and track who’s working on what.</p>
         <div class="actions">
-          <a class="button primary" href="#get" data-get="">
-            <svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download Cave
-          </a>
+          <div class="download-group">
+            <a class="button primary" href="#get" data-get="">
+              <svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg><span>Download Cave</span>
+            </a>
+            <button class="picker" hidden aria-label="Choose another installer" aria-controls="get">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
           <a class="button secondary flight" href="https://testflight.apple.com/join/61Dqw8y4" aria-label="Join iOS TestFlight"><img class="mono-logo" src="/logos/apple.svg" alt="" width="20" height="20"><span aria-hidden="true">TestFlight</span></a>
-          <a class="button secondary tour" href="/how-it-works">How it works <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <a class="button secondary tour" href="/how-it-works"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>How it works</a>
         </div>
         <div class="terminal">
           <div class="command">

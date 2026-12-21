@@ -1,21 +1,25 @@
 const root = document.documentElement;
 const theme = document.querySelector('.theme');
+const appearance = theme.querySelector('select');
+const systemLight = matchMedia('(prefers-color-scheme: light)');
+appearance.value = root.dataset.themePref || 'system';
 function updateTheme() {
-  const dark = root.dataset.theme === 'dark';
-  const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
-  theme.setAttribute('aria-label', label);
-  theme.title = label;
-  theme.querySelector('use').setAttribute('href', dark ? '#sun' : '#moon');
+  const pref = appearance.value;
+  const dark = pref === 'system' ? !systemLight.matches : pref === 'dark';
+  root.dataset.themePref = pref;
+  root.dataset.theme = dark ? 'dark' : 'light';
+  theme.title = 'Appearance · ' + appearance.selectedOptions[0].textContent;
+  theme.querySelector('use').setAttribute('href', '#' + (pref === 'light' ? 'sun' : pref === 'dark' ? 'moon' : 'system'));
   const day = document.querySelector('[data-day]');
   if (day) day.media = dark ? 'not all' : 'all';
   theme.hidden = false;
   document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--paper').trim();
 }
-theme.addEventListener('click', () => {
-  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+appearance.addEventListener('change', () => {
+  try { localStorage.setItem('theme', appearance.value); } catch {}
   updateTheme();
 });
+systemLight.addEventListener('change', updateTheme);
 updateTheme();
 
 const menu = document.querySelector('[data-nav-menu]');
@@ -44,6 +48,7 @@ function makeDialog(id, trigger) {
   dialog.append(sheet);
   const open = () => {
     dialog.showModal();
+    if (id === 'get') placePicker(dialog, trigger);
     sheet.querySelector('.dismiss').focus({ preventScroll: true });
   };
   trigger.setAttribute('aria-haspopup', 'dialog');
@@ -69,6 +74,24 @@ function makeDialog(id, trigger) {
   window.addEventListener('hashchange', deepLink);
   deepLink();
   return dialog;
+}
+
+function placePicker(dialog, trigger) {
+  const box = trigger.closest('.download-group').getBoundingClientRect();
+  const gap = 10;
+  const below = innerHeight - box.bottom - 2 * gap;
+  const above = box.top - 2 * gap;
+  const up = above > below && below < dialog.scrollHeight;
+  const space = up ? above : below;
+  // On short screens use the centered sheet instead of a clipped menu.
+  if (space < 260) {
+    dialog.removeAttribute('style');
+    return;
+  }
+  dialog.style.margin = '0';
+  dialog.style.maxHeight = space + 'px';
+  dialog.style.left = Math.max(gap, Math.min(box.left, innerWidth - dialog.offsetWidth - gap)) + 'px';
+  dialog.style.top = (up ? box.top - gap - dialog.offsetHeight : box.bottom + gap) + 'px';
 }
 
 const platform = navigator.platform || navigator.userAgentData?.platform || '';
@@ -103,21 +126,40 @@ if (document.querySelector('.home')) {
     }, success ? 1900 : 4200);
   });
 
-  // Keep all installers visible. Platform detection only changes their order.
+  const primary = document.querySelector('[data-get]');
+  const picker = document.querySelector('.picker');
   const platforms = document.querySelector('.platforms');
-
-  const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+  const ua = navigator.userAgent;
+  const mobile = /iPhone|iPad|iPod|Android|CrOS/i.test(ua) ||
     (/Mac/i.test(platform) && navigator.maxTouchPoints > 1);
-  if (!mobile) {
-    const match = /Win/i.test(platform) ? 'win-x64'
-      : /Linux|X11/i.test(platform) && !/arm|aarch/i.test(platform) ? 'linux-amd64' : null;
-    if (match) {
-      const link = platforms.querySelector('[data-art="' + match + '"]');
+  const mac = !mobile && /Mac/i.test(platform);
+  const x64 = /x86_64|x64|amd64|Win64/i.test(platform + ' ' + ua);
+  const unsupported = /arm|aarch|i[3-6]86|Win32; x86/i.test(platform + ' ' + ua);
+  let selected = null;
+  if (!mobile && !unsupported && x64) {
+    if (/Win/i.test(platform)) selected = 'win-x64';
+    if (/Linux/i.test(platform)) selected = 'linux-amd64';
+  }
+  // MacIntel is also reported by Apple silicon browsers. Ask rather than infer.
+  const trigger = selected ? picker : primary;
+  const dialog = makeDialog('get', trigger);
+  if (dialog) {
+    if (selected) {
+      const link = platforms.querySelector('[data-art="' + selected + '"]');
       platforms.prepend(link);
       link.classList.add('suggested');
+      primary.href = link.href;
+      primary.querySelector('span').textContent = selected === 'win-x64' ? 'Download for Windows' : 'Download for Linux';
+      picker.hidden = false;
+    } else {
+      if (mac) primary.querySelector('span').textContent = 'Download for macOS';
+      primary.insertAdjacentHTML('beforeend', picker.innerHTML);
     }
+    window.addEventListener('resize', () => {
+      if (dialog.open) placePicker(dialog, trigger);
+    });
   }
-  makeDialog('get', document.querySelector('[data-get]'));
+
   // Native scrolling, with the final group aligned to the end of the rail.
   const gallery = document.querySelector('.runtime-gallery');
   const rail = gallery.querySelector('.runtimes');
