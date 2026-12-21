@@ -311,10 +311,11 @@ if (document.querySelector("#board")) {
     }));
   }
 
+  let direction = 1;
   function rise(el, delay = 0) {
     el.getAnimations().forEach(animation => animation.cancel());
-    if (!reduced.matches) el.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],
-      {duration:380,delay,fill:'backwards',easing:'cubic-bezier(.2,.7,.2,1)'});
+    if (!reduced.matches) el.animate([{opacity:0,transform:'translateY(' + direction * 6 + 'px)'},{opacity:1,transform:'none'}],
+      {duration:320,delay,fill:'backwards',easing:'cubic-bezier(.2,.7,.2,1)'});
   }
   document.querySelector('.journey').hidden = false;
   const steps = [...document.querySelectorAll('.journey button')];
@@ -335,6 +336,8 @@ if (document.querySelector("#board")) {
     showStage(index);
   }
   function showStage(index) {
+    if (current === index) return;
+    direction = index < current ? -1 : 1;
     const forward = index === current + 1;
     current = index;
     steps.forEach((step,i)=>{
@@ -355,14 +358,14 @@ if (document.querySelector("#board")) {
     example.dataset.stage = index;
     const owner = example.querySelector('.owner');
     owner.textContent = index ? 'Claimed by Hexi' : 'Unclaimed';
-    if (index === 1) rise(owner, forward ? 230 : 0);
+    if (index === 1) rise(owner, forward ? 130 : 0);
 
     // Hold the issue and portraits in place while the evidence changes.
     const events = example.querySelectorAll('.event');
     events[2].querySelector('kbd:last-child').textContent = /Mac|iPhone|iPad/.test(platform) ? '⌘ + Enter' : 'Ctrl + Enter';
     events.forEach((event, i) => { event.hidden = i !== index; });
-    rise(events[index], forward ? 470 : 0);
-    if (index === 2) rise(events[index].querySelector('kbd:last-child'), forward ? 670 : 100);
+    rise(events[index], forward ? 240 : 0);
+    if (index === 2) rise(events[index].querySelector('kbd:last-child'), forward ? 350 : 100);
     example.querySelectorAll('.result').forEach((result,i) => {
       const symbol = index === 0 ? 'branch' : index === 1 ? ['check','close'][i] : ['file','folder'][i];
       result.querySelector('use').setAttribute('href','#'+symbol);
@@ -370,7 +373,7 @@ if (document.querySelector("#board")) {
       value.textContent = labels[index][i];
       result.lastChild.replaceWith(value);
       // The first claim lands before the duplicate is refused.
-      const delay = forward && index === 1 ? i * 290 : 0;
+      const delay = forward && index === 1 ? i * 160 : 0;
       rise(result, delay);
       const path = result.querySelector('i');
       path.getAnimations().forEach(animation => animation.cancel());
@@ -379,14 +382,14 @@ if (document.querySelector("#board")) {
         const refused = index === 1 && i === 1;
         path.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' },
           { transform: refused ? 'scaleX(.3)' : 'scaleX(1)' }],
-          { duration: 460, delay, fill: 'backwards', easing: 'ease-out' });
+          { duration: 340, delay, fill: 'backwards', easing: 'ease-out' });
       }
     });
     note.hidden = advance.hidden = index === 2;
     reviewLink.hidden = reviewLink.previousElementSibling.hidden = index !== 2;
     note.textContent = ['No owner yet','One active claim',''][index];
     advance.textContent = ['Try both claims →','See Hexi’s fix →',''][index];
-    rise(example.querySelector('.review-row'), forward ? 550 : 0);
+    rise(note, forward ? 260 : 0);
   }
   steps.forEach((step,i) => step.addEventListener('click',event=>{
     event.preventDefault();
@@ -406,13 +409,38 @@ if (document.querySelector("#board")) {
   if (track) {
     const stops = [...track.querySelectorAll('.stops i')];
     const board = document.querySelector('#board');
+    const meter = document.createElement('div');
+    meter.className = 'deck-meter';
+    meter.setAttribute('role', 'progressbar');
+    meter.setAttribute('aria-label', 'Page progress');
+    meter.setAttribute('aria-valuemin', '1');
+    meter.setAttribute('aria-valuemax', '4');
+    const names = ['Overview', 'Worktrees', 'Claims', 'Review'];
+    const marks = names.map(() => meter.appendChild(document.createElement('i')));
+    document.querySelector('.masthead').append(meter);
+    let page = -1;
+    function updateProgress() {
+      const offset = deck.scrollTop - track.offsetTop;
+      const index = offset < -deck.clientHeight / 2 ? 0 :
+        Math.min(3, 1 + Math.max(0, Math.round(offset / Math.max(1, stops[0].offsetHeight))));
+      if (index === page) return;
+      page = index;
+      meter.setAttribute('aria-valuenow', String(index + 1));
+      meter.setAttribute('aria-valuetext', names[index] + ', ' + (index + 1) + ' of 4');
+      marks.forEach((mark, i) => mark.classList.toggle('here', index === i));
+      if (index) showStage(index - 1);
+    }
     track.classList.add('active');
     function sizeDeck() {
       const size = Math.max(deck.clientHeight, board.offsetHeight);
+      const previous = stops[0].offsetHeight;
+      const anchored = page > 0 && Math.abs(deck.scrollTop - track.offsetTop - (page - 1) * previous) < 3;
       track.style.setProperty('--slide', size + 'px');
       track.style.setProperty('--pin', (deck.clientHeight - size) + 'px');
+      if (anchored && previous !== size) deck.scrollTop = track.offsetTop + (page - 1) * size;
     }
     sizeDeck();
+    updateProgress();
     const observer = new ResizeObserver(sizeDeck);
     observer.observe(deck);
     observer.observe(board);
@@ -433,11 +461,7 @@ if (document.querySelector("#board")) {
         behavior: reduced.matches ? 'instant' : 'smooth',
       });
     }, {passive:false});
-    deck.addEventListener('scroll', () => {
-      const distance = deck.scrollTop - track.offsetTop;
-      const index = Math.min(2, Math.max(0, Math.round(distance / stops[0].offsetHeight)));
-      if (index !== current) showStage(index);
-    }, {passive:true});
+    deck.addEventListener('scroll', updateProgress, {passive:true});
     document.querySelector('.scroll-cue').addEventListener('click', event => {
       event.preventDefault();
       deck.scrollTo({top:track.offsetTop,behavior:reduced.matches?'instant':'smooth'});

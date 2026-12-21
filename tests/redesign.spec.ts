@@ -207,3 +207,28 @@ test('scroll from the opening through the same issue and back', async ({page}) =
   await page.locator('.back-top').click();
   await expect(page.locator('[data-get]')).toBeInViewport();
 });
+
+test.describe('mobile walkthrough', () => {
+  test.use({ hasTouch:true, isMobile:true, reducedMotion:'reduce' });
+  for (const [width,height] of [[320,568],[375,667],[390,844],[430,932]]) {
+    test(`touch navigation and progress at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({width,height});
+      await page.goto('/');
+      const meter = page.getByRole('progressbar', {name:'Page progress'});
+      await expect(meter).toHaveAttribute('aria-valuenow','1');
+      await page.locator('.scroll-cue').tap();
+      for (const stage of [2,3,4]) {
+        await expect(meter).toHaveAttribute('aria-valuenow',String(stage));
+        const button = page.locator(stage === 4 ? '[data-review]' : '#advance');
+        await expect(button).toBeInViewport({ratio:1});
+        expect(await page.locator('main').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+        await button.tap();
+      }
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await page.getByRole('link',{name:'Close review'}).tap();
+      await page.locator('.back-top').tap();
+      await expect(meter).toHaveAttribute('aria-valuenow','1');
+      await expect(page.locator('[data-get]')).toBeInViewport();
+    });
+  }
+});
