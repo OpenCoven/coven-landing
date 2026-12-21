@@ -13,7 +13,7 @@ test('local coordination, install, and nine documented integrations', async ({ p
   const items = page.locator('.runtimes a:not([aria-hidden])');
   await expect(items.locator('span')).toHaveText(['Claude Code', 'Codex', 'GitHub Copilot', 'Gemini', 'Hermes', 'OpenClaw', 'OpenCode', 'Ollama', 'LM Studio']);
   await expect(items.locator('small')).toContainText(['Built in', 'Built in', 'Built in', 'Experimental', 'Adapter', 'Opt-in plugin', 'Adapter', 'Local', 'Local']);
-  await expect(page.locator('.quick')).toHaveAttribute('href', '/quickstart');
+  await expect(page.locator('.quick, .tour')).toHaveCount(0);
   await expect(page.locator('.flight')).toHaveAttribute('href', 'https://testflight.apple.com/join/61Dqw8y4');
   await expect(page.locator('.flight span')).toBeHidden();
   await page.locator('.flight').hover();
@@ -34,19 +34,18 @@ test('desktop and mobile navigation use the same destinations', async ({ page })
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
   const links = nav.locator('a:visible:not(.brand)');
-  await expect(links).toHaveText(['Quickstart', 'Docs', 'Discord', 'GitHub']);
+  await expect(links).toHaveText(['Docs', 'Discord', 'GitHub']);
   const routes = await links.evaluateAll(items => items.map(item => item.getAttribute('href')));
   await page.setViewportSize({ width: 390, height: 844 });
   const menu = nav.locator('summary');
   await menu.press('Enter');
-  await expect(links).toHaveCount(4);
+  await expect(links).toHaveCount(3);
   expect(await links.evaluateAll(items => items.map(item => item.getAttribute('href')))).toEqual(routes);
   await page.keyboard.press('Escape');
-  await expect(links).toHaveCount(1);
+  await expect(links).toHaveCount(0);
   await expect(menu).toBeFocused();
-  await page.locator('.tour').click();
-  await expect(page).toHaveURL(/\/how-it-works\/?$/);
-  await expect(page.locator('.journey')).toBeVisible();
+  await page.locator('.scroll-cue').click();
+  await expect(page.locator('.journey')).toBeInViewport();
 });
 
 test.describe('without JavaScript', () => {
@@ -76,7 +75,7 @@ test('appearance follows system changes until explicitly overridden on either ro
   await expect(html).toHaveAttribute('data-theme', 'dark');
   await theme.selectOption('light');
   await expect(page.locator('[data-day]')).toHaveAttribute('media', 'all');
-  await page.locator('.tour').click();
+  await page.goto('/how-it-works/');
   await expect(html).toHaveAttribute('data-theme', 'light');
   await theme.selectOption('dark');
   await page.emulateMedia({ colorScheme: 'light' });
@@ -94,7 +93,7 @@ test('the raven tint is confined to the artwork', async ({ page }) => {
   const opacity = () => picture.evaluate(el => getComputedStyle(el, '::after').opacity);
   await page.mouse.move(960, 285);
   await expect.poll(opacity).toBe('0.58');
-  await page.locator('.tour').hover();
+  await page.locator('.flight').hover();
   await expect.poll(opacity).toBe('0');
 });
 
@@ -139,6 +138,8 @@ for (const [width, height] of [[320,568],[375,667],[390,844],[500,900],[568,320]
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
+    await expect(page.locator('.scroll-cue')).toBeInViewport();
+    await expect(page.locator('[data-get]')).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1 && document.documentElement.scrollHeight <= innerHeight + 1)).toBe(true);
   });
 }
@@ -176,4 +177,25 @@ test('reduced motion starts paused and keyboard navigation reaches the final int
   await page.locator('.claude').first().press('End');
   await expect(page.locator('.lmstudio').first()).toBeFocused();
   await expect(page.locator('.lmstudio').first()).toBeInViewport();
+});
+
+test('scroll from the opening through the same issue and back', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.setViewportSize({width:1366,height:900});
+  await page.goto('/');
+  const board = page.locator('#outcomes');
+  await page.locator('.scroll-cue').click();
+  await expect(board).toBeInViewport();
+  await expect(board).toHaveAttribute('data-stage','0');
+  await page.mouse.move(850,450);
+  await page.mouse.wheel(0,800);
+  await expect(board).toHaveAttribute('data-stage','1');
+  await expect(board.locator('.owner')).toHaveText('Claimed by Hexi');
+  await page.mouse.wheel(0,800);
+  await expect(board).toHaveAttribute('data-stage','2');
+  await page.locator('[data-review]').click();
+  await expect(page.getByRole('dialog')).toContainText('Pending review');
+  await page.keyboard.press('Escape');
+  await page.locator('.back-top').click();
+  await expect(page.locator('[data-get]')).toBeInViewport();
 });

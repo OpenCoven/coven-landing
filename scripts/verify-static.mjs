@@ -282,7 +282,7 @@ if (existsSync(distIndex)) {
     'https://discord.gg/opencoven',
     'https://testflight.apple.com/join/61Dqw8y4',
     'Cave is the desktop app for Coven.',
-    'href="/quickstart"', 'href="/how-it-works"', 'Join iOS TestFlight',
+    'Scroll to show more', 'id="board"', 'Join iOS TestFlight',
     'Claude Code', 'Codex', 'GitHub Copilot', 'Gemini', 'Hermes', 'OpenClaw',
     'OpenCode', 'Ollama', 'LM Studio', 'https://github.com/OpenCoven/coven-cave/releases/latest',
     'data-art="win-x64"', 'data-art="mac-arm64"',

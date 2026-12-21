@@ -97,7 +97,6 @@ function placePicker(dialog, trigger) {
 const platform = navigator.platform || navigator.userAgentData?.platform || '';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 if (document.querySelector('.home')) {
-  if (['#board', '#outcomes', '#review'].includes(location.hash)) location.replace('/how-it-works' + location.hash);
   const copy = document.querySelector('.copy');
   const status = document.querySelector('.copy-status');
   const command = document.querySelector('#install');
@@ -290,7 +289,8 @@ if (document.querySelector('.home')) {
     tools[index].focus({preventScroll:true});
   });
   resumeAfter(1600);
-} else {
+}
+if (document.querySelector("#board")) {
   const reviewLink = document.querySelector('[data-review]');
   const review = makeDialog('review', reviewLink);
   // This example only changes the current document. It never sends a decision.
@@ -324,7 +324,16 @@ if (document.querySelector('.home')) {
   const labels = [
     ['hexi/ui','sage/docs'], ['Claim active','Claim refused'], ['Proposed','No edits']
   ];
+  const track = document.querySelector('.embedded');
+  const deck = document.querySelector('.home main');
   let current;
+  function goTo(index) {
+    if (track) {
+      const stop = track.querySelectorAll('.stops i')[index];
+      deck.scrollTop = track.offsetTop + stop.offsetTop;
+    }
+    showStage(index);
+  }
   function showStage(index) {
     const forward = index === current + 1;
     current = index;
@@ -381,16 +390,49 @@ if (document.querySelector('.home')) {
   }
   steps.forEach((step,i) => step.addEventListener('click',event=>{
     event.preventDefault();
-    showStage(i);
+    goTo(i);
   }));
   advance.addEventListener('click',()=>{
-    showStage(current+1);
+    goTo(current+1);
     if (current === 2) reviewLink.focus({preventScroll:true});
   });
-  showStage(['#review','#outcomes'].includes(location.hash)?2:0);
-  window.addEventListener('hashchange',()=>{
-    if (['#review','#outcomes'].includes(location.hash)) showStage(2);
-  });
+  showStage(0);
+  function followHash() {
+    if (['#review', '#outcomes'].includes(location.hash)) goTo(2);
+    if (track && location.hash === '#board') goTo(0);
+    if (track && location.hash === '#top') deck.scrollTop = 0;
+  }
+  window.addEventListener('hashchange', followHash);
+  if (track) {
+    const stops = [...track.querySelectorAll('.stops i')];
+    const board = document.querySelector('#board');
+    track.classList.add('active');
+    function sizeDeck() {
+      const size = Math.max(deck.clientHeight, board.offsetHeight);
+      track.style.setProperty('--slide', size + 'px');
+      track.style.setProperty('--pin', (deck.clientHeight - size) + 'px');
+    }
+    sizeDeck();
+    const observer = new ResizeObserver(sizeDeck);
+    observer.observe(deck);
+    observer.observe(board);
+    deck.addEventListener('scroll', () => {
+      const distance = deck.scrollTop - track.offsetTop;
+      const index = Math.min(2, Math.max(0, Math.round(distance / stops[0].offsetHeight)));
+      if (index !== current) showStage(index);
+    }, {passive:true});
+    document.querySelector('.scroll-cue').addEventListener('click', event => {
+      event.preventDefault();
+      deck.scrollTo({top:track.offsetTop,behavior:reduced.matches?'instant':'smooth'});
+      steps[0].focus({preventScroll:true});
+    });
+    document.querySelector('.back-top').addEventListener('click', event => {
+      event.preventDefault();
+      deck.scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'});
+      document.querySelector('[data-get]').focus({preventScroll:true});
+    });
+  }
+  followHash();
   if (review) {
     const trial = review.querySelector('.try');
     trial.hidden = false;

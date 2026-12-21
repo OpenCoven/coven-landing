@@ -59,7 +59,7 @@ analytics/      PostHog provisioning kit         (never deployed; see analytics/
 tests/          Playwright suite                 (redesign.spec.ts)
 ```
 
-The homepage and `/how-it-works` share `src/layouts/CovenLanding.astro`, `src/styles/home.css` and
+The homepage scrolls from installation into three stages of the same issue. The direct `/how-it-works` route remains available. Both share `src/components/Walkthrough.astro`, `src/layouts/CovenLanding.astro`, `src/styles/home.css` and
 `src/scripts/home.js`. The review example is illustrative. Decisions live
 only in the current page. No session data is fetched. The homepage uses
 four font styles from the existing Fontsource dependencies. The
