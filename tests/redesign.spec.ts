@@ -187,12 +187,20 @@ test('scroll from the opening through the same issue and back', async ({page}) =
   await page.locator('.scroll-cue').click();
   await expect(board).toBeInViewport();
   await expect(board).toHaveAttribute('data-stage','0');
+  const settled = async (index: number) => {
+    await expect.poll(() => page.locator('.stops i').nth(index).evaluate(stop =>
+      Math.abs(stop.getBoundingClientRect().top - stop.closest('main')!.getBoundingClientRect().top)
+    )).toBeLessThan(2);
+  };
+  await settled(0);
   await page.mouse.move(850,450);
   await page.mouse.wheel(0,800);
   await expect(board).toHaveAttribute('data-stage','1');
+  await settled(1);
   await expect(board.locator('.owner')).toHaveText('Claimed by Hexi');
   await page.mouse.wheel(0,800);
   await expect(board).toHaveAttribute('data-stage','2');
+  await settled(2);
   await page.locator('[data-review]').click();
   await expect(page.getByRole('dialog')).toContainText('Pending review');
   await page.keyboard.press('Escape');

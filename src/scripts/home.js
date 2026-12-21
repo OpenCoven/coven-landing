@@ -416,6 +416,23 @@ if (document.querySelector("#board")) {
     const observer = new ResizeObserver(sizeDeck);
     observer.observe(deck);
     observer.observe(board);
+    // A wheel notch can be much smaller than a slide. For a full page gesture,
+    // advance exactly one stop even when the prior snap is still settling.
+    let lastGesture = -Infinity;
+    deck.addEventListener('wheel', event => {
+      if (event.ctrlKey || !event.cancelable || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+      const dy = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? deck.clientHeight : 1);
+      if (Math.abs(dy) < deck.clientHeight * .65 || board.offsetHeight > deck.clientHeight + 1) return;
+      const next = deck.scrollTop < track.offsetTop / 2 ? -1 : current;
+      const destination = Math.min(2, Math.max(-1, next + Math.sign(dy)));
+      event.preventDefault();
+      if (event.timeStamp - lastGesture < 350 && !reduced.matches) return;
+      lastGesture = event.timeStamp;
+      deck.scrollTo({
+        top: destination < 0 ? 0 : track.offsetTop + stops[destination].offsetTop,
+        behavior: reduced.matches ? 'instant' : 'smooth',
+      });
+    }, {passive:false});
     deck.addEventListener('scroll', () => {
       const distance = deck.scrollTop - track.offsetTop;
       const index = Math.min(2, Math.max(0, Math.round(distance / stops[0].offsetHeight)));
