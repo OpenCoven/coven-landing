@@ -776,3 +776,4 @@ html:has(.dialog[open]) { overflow-y: hidden }
 @media(prefers-reduced-motion:reduce) {
   .deck-meter i,.home .journey button,.home .journey .track i {transition:none}
 }
+.home :is(.scroll-cue,.journey button,.review-row .button,.back-top) {touch-action:manipulation}

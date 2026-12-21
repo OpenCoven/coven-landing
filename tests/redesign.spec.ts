@@ -216,11 +216,18 @@ test.describe('mobile walkthrough', () => {
       await page.goto('/');
       const meter = page.getByRole('progressbar', {name:'Page progress'});
       await expect(meter).toHaveAttribute('aria-valuenow','1');
+      await page.evaluate(() => document.addEventListener('click', event => {
+        const main = document.querySelector('main')!;
+        console.debug('Touch', (event.target as Element).outerHTML.slice(0,70), main.scrollTop);
+      }, true));
+      page.on('console', msg => { if(msg.text().startsWith('Touch')) console.log(msg.text()); });
       // Tap actual screen coordinates so automation cannot reposition the
       // sticky panel via scrollIntoView before dispatching a touch.
       const tap = async (selector: string) => {
         const target = page.locator(selector);
         await expect(target).toBeInViewport({ratio:1});
+        await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+
         const box = (await target.boundingBox())!;
         await page.touchscreen.tap(box.x + box.width/2, box.y + box.height/2);
       };
@@ -228,6 +235,9 @@ test.describe('mobile walkthrough', () => {
       for (const stage of [2,3,4]) {
         await expect(meter).toHaveAttribute('aria-valuenow',String(stage));
 
+        await expect.poll(() => page.locator('.stops i').nth(stage-2).evaluate(stop =>
+          Math.abs(stop.getBoundingClientRect().top - stop.closest('main')!.getBoundingClientRect().top)
+        )).toBeLessThan(2);
         expect(await page.locator('main').evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
         await tap(stage === 4 ? '[data-review]' : '#advance');
       }
