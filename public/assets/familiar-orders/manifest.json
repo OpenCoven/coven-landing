@@ -1,0 +1,157 @@
+{
+  "name": "OpenCoven familiar Order emblems",
+  "base_url": "https://opencoven.ai/assets/familiar-orders/",
+  "updated": "2026-12-28",
+  "statuses": {
+    "final": "Approved final art",
+    "approved-art": "Art approved, card not yet final",
+    "proof": "Proof art; may be replaced",
+    "placeholder": "No art yet"
+  },
+  "orders": {
+    "supreme": {
+      "status": "final",
+      "note": "Crown mark; card approved 2026-12-25",
+      "files": {
+        "supreme.webp": {
+          "size": 256,
+          "bytes": 3568,
+          "sha256": "2d11de222b878b9b2e8e6694a7b759ae2c3cae779db52e84fa1568dd14d57fa3"
+        },
+        "supreme-1024.png": {
+          "size": 1024,
+          "bytes": 111955,
+          "sha256": "dde73ee552893fa725d7021a165cd50e454c4dfe781c64a591adc66ec1668646"
+        }
+      }
+    },
+    "builder": {
+      "status": "proof",
+      "note": "Cat study; badge still a draft",
+      "files": {
+        "builder.webp": {
+          "size": 256,
+          "bytes": 5086,
+          "sha256": "5ec22865e9ed57725b7bf5097999fa99dd5a9cb1293f15523db03b9b41e62463"
+        },
+        "builder-1024.png": {
+          "size": 1024,
+          "bytes": 522396,
+          "sha256": "8cd08703f8bff2d8a31d0767c973f190c2b6008c29725f0f8de76b8b8d65705b"
+        }
+      }
+    },
+    "weaver": {
+      "status": "proof",
+      "note": "Spider study",
+      "files": {
+        "weaver.webp": {
+          "size": 256,
+          "bytes": 6734,
+          "sha256": "5f0ac4eed04de1d52418f803056f6667d53a8eee2f27198ac57b205fb503e252"
+        },
+        "weaver-1024.png": {
+          "size": 1024,
+          "bytes": 598166,
+          "sha256": "3904ba3200675a7a540e1fc0d66be7afb7790270c2fbf8f3d6784ef3492f2d51"
+        }
+      }
+    },
+    "examiner": {
+      "status": "proof",
+      "note": "Study",
+      "files": {
+        "examiner.webp": {
+          "size": 256,
+          "bytes": 6926,
+          "sha256": "d4c8c364544d137fedfc504cdad5944ce640631f721380de6675ada25eaeb8d9"
+        },
+        "examiner-1024.png": {
+          "size": 1024,
+          "bytes": 616904,
+          "sha256": "1642cbf114f1a83f861b74aceaf4c7f9ddc7f265a4dee587568c1af51ad5a99a"
+        }
+      }
+    },
+    "muse": {
+      "status": "proof",
+      "note": "Study",
+      "files": {
+        "muse.webp": {
+          "size": 256,
+          "bytes": 5274,
+          "sha256": "13d1d8ebdaf3878a0f3d3a0ff32661043654f3eeef1637579809125e1f77c3c2"
+        },
+        "muse-1024.png": {
+          "size": 1024,
+          "bytes": 483721,
+          "sha256": "76a074adfd8135576116bf4131a7e25238e03d7c6c6b4ffe5a957380e5285554"
+        }
+      }
+    },
+    "sentinel": {
+      "status": "approved-art",
+      "note": "Bat candidate B approved 2026-12-28; card not yet marked final",
+      "files": {
+        "sentinel.webp": {
+          "size": 256,
+          "bytes": 5712,
+          "sha256": "af8df9d75452c14986244de0e0add47f0605c11ace98ca66b07bf99c7682059c"
+        },
+        "sentinel-1024.png": {
+          "size": 1024,
+          "bytes": 523610,
+          "sha256": "5824c4a85cd5b53fe3bbcbbab3e3e633e3755ff49eecfeea694c746cc4737961"
+        }
+      }
+    },
+    "strategist": {
+      "status": "proof",
+      "note": "Study",
+      "files": {
+        "strategist.webp": {
+          "size": 256,
+          "bytes": 5774,
+          "sha256": "6bb81537c3bfda78e8ab1ddc68e992e1bfa733f3808995aaa9798184ebb0c958"
+        },
+        "strategist-1024.png": {
+          "size": 1024,
+          "bytes": 494418,
+          "sha256": "75c29cd9a31df57c3f985eb6480206f300cd8de559bad2b72c69f108def97ac2"
+        }
+      }
+    },
+    "herald": {
+      "status": "placeholder",
+      "note": "No art yet; tile is the approved Herald signal badge",
+      "files": {
+        "herald.webp": {
+          "size": 256,
+          "bytes": 2660,
+          "sha256": "32e87f0fc5edc150d5c1f261b18fcbfbe40b8f24e16267b5177c3174ada69136"
+        },
+        "herald-1024.png": {
+          "size": 1024,
+          "bytes": 103368,
+          "sha256": "1b896b1cebb8b341ea3ea2f1934b0bcc31aa044889cd4cdd20870dc3db56795c"
+        }
+      }
+    },
+    "keeper": {
+      "status": "final",
+      "note": "Moth; card approved 2026-12-25",
+      "files": {
+        "keeper.webp": {
+          "size": 256,
+          "bytes": 7758,
+          "sha256": "23aacefcb697d34f54eb65f35c32c4d9a8b5bb55e6b655078583b483cb0996f9"
+        },
+        "keeper-1024.png": {
+          "size": 1024,
+          "bytes": 579696,
+          "sha256": "1b2a355909afc42562f737d368900456192b64bb4e7f535f5a77b4c130eb5859"
+        }
+      }
+    }
+  }
+}
