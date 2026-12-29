@@ -47,8 +47,8 @@
       }
     },
     "builder": {
-      "status": "proof",
-      "note": "Cat, felt re-render 2026-12-28",
+      "status": "approved-art",
+      "note": "Cat, felt; art approved by Val 2026-12-28; card not final",
       "files": {
         "builder.webp": {
           "size": 256,
@@ -63,8 +63,8 @@
       }
     },
     "weaver": {
-      "status": "proof",
-      "note": "Spider, felt re-render 2026-12-28",
+      "status": "approved-art",
+      "note": "Spider, felt; art approved by Val 2026-12-28; card not final",
       "files": {
         "weaver.webp": {
           "size": 256,
@@ -79,8 +79,8 @@
       }
     },
     "examiner": {
-      "status": "proof",
-      "note": "Owl, felt re-render 2026-12-28",
+      "status": "approved-art",
+      "note": "Owl, felt; art approved by Val 2026-12-28; card not final",
       "files": {
         "examiner.webp": {
           "size": 256,
@@ -95,8 +95,8 @@
       }
     },
     "muse": {
-      "status": "proof",
-      "note": "Rabbit, felt re-render 2026-12-28",
+      "status": "approved-art",
+      "note": "Rabbit, felt; art approved by Val 2026-12-28; card not final",
       "files": {
         "muse.webp": {
           "size": 256,
@@ -127,8 +127,8 @@
       }
     },
     "strategist": {
-      "status": "proof",
-      "note": "Fox, felt re-render 2026-12-28",
+      "status": "approved-art",
+      "note": "Fox, felt; art approved by Val 2026-12-28; card not final",
       "files": {
         "strategist.webp": {
           "size": 256,
