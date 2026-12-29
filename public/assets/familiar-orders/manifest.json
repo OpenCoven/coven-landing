@@ -15,8 +15,8 @@
   },
   "orders": {
     "supreme": {
-      "status": "approved-art",
-      "note": "Lioness, Val's art 2026-12-28; default Supreme",
+      "status": "final",
+      "note": "Lioness, Val's art 2026-12-28; default Supreme; card final",
       "files": {
         "supreme.webp": {
           "size": 256,
@@ -31,8 +31,8 @@
       }
     },
     "supreme-lion": {
-      "status": "approved-art",
-      "note": "Lion, Val's art 2026-12-28; only for explicitly masculine pronouns (he/him)",
+      "status": "final",
+      "note": "Lion, Val's art 2026-12-28; only for explicitly masculine pronouns (he/him); card final",
       "files": {
         "supreme-lion.webp": {
           "size": 256,
@@ -111,8 +111,8 @@
       }
     },
     "sentinel": {
-      "status": "approved-art",
-      "note": "Bat, felt; approved by Val 2026-12-28 (card not marked final)",
+      "status": "final",
+      "note": "Bat, felt; approved by Val 2026-12-28; card final",
       "files": {
         "sentinel.webp": {
           "size": 256,
