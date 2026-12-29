@@ -2,6 +2,7 @@
   "name": "OpenCoven familiar Order emblems",
   "base_url": "https://opencoven.ai/assets/familiar-orders/",
   "updated": "2026-12-28",
+  "material": "All ten in matte felt (2026-12-28)",
   "grade": "All art graded to one set tone (body, cream, lavender in CIELAB); see nine-orders/template/grade_art.py",
   "rules": {
     "supreme": "Use supreme (lioness) unless the familiar's pronouns are explicitly masculine (he/him/his, no she/her); then supreme-lion."
@@ -47,97 +48,97 @@
     },
     "builder": {
       "status": "proof",
-      "note": "Cat study; badge still a draft",
+      "note": "Cat, felt re-render 2026-12-28",
       "files": {
         "builder.webp": {
           "size": 256,
-          "bytes": 5156,
-          "sha256": "6a0b2901d97690b16588352999546744a505223113ac889b6d251fc71e6e7d15"
+          "bytes": 5520,
+          "sha256": "3c013c009c36b15054ebef41cb896e6524c2f8e4415cb03787e4795059a3a8a9"
         },
         "builder-1024.png": {
           "size": 1024,
-          "bytes": 535612,
-          "sha256": "558a2db5605bc09110894243cd795ecb5256992e75565cce0cf1b605008f3d5c"
+          "bytes": 736107,
+          "sha256": "4f02d4380ab38711c7e6385b1f58887342eacced6063d70d0bc8e3988a32897e"
         }
       }
     },
     "weaver": {
       "status": "proof",
-      "note": "Spider study",
+      "note": "Spider, felt re-render 2026-12-28",
       "files": {
         "weaver.webp": {
           "size": 256,
-          "bytes": 6456,
-          "sha256": "b1fae9a384a5d14b7976c5e67e424670dbe46eea2e24604f095e1c0cd1f9d1e1"
+          "bytes": 7158,
+          "sha256": "e6704b8e5a5c18d688a7e15ccfafcd6956dbef53bda64b6592ca893dc9c61647"
         },
         "weaver-1024.png": {
           "size": 1024,
-          "bytes": 590021,
-          "sha256": "a2b841350720b136a5f4ee8d6ec050c2ca2a83e673401920410a482495968673"
+          "bytes": 764470,
+          "sha256": "f6a3b185db97ff45fdc6282c565349830f03ec801676bbc6eb8caf5f04b2efa4"
         }
       }
     },
     "examiner": {
       "status": "proof",
-      "note": "Owl study",
+      "note": "Owl, felt re-render 2026-12-28",
       "files": {
         "examiner.webp": {
           "size": 256,
-          "bytes": 6510,
-          "sha256": "4dfe05fb911f477d2040d1638edf94939128b6528931cd41fad716755969aa92"
+          "bytes": 6782,
+          "sha256": "5ec5e875bdbb005003dc685bf1951eb1d50fc68327e845453c72360f938bc572"
         },
         "examiner-1024.png": {
           "size": 1024,
-          "bytes": 604404,
-          "sha256": "d90b8980eab4d5f22fcd2ea1aa6c8d4b4e7bbe26f01bd55ce9098b7b0fd603cf"
+          "bytes": 742642,
+          "sha256": "8eb654c0d5dfcb1f30742290738f37a62e267170f57b81b14315b0dbd18cc46f"
         }
       }
     },
     "muse": {
       "status": "proof",
-      "note": "Rabbit study",
+      "note": "Rabbit, felt re-render 2026-12-28",
       "files": {
         "muse.webp": {
           "size": 256,
-          "bytes": 5138,
-          "sha256": "85f3ca8f58b57a08c51975919d71c7908489c0ae456840d622dbb792fde236e1"
+          "bytes": 5594,
+          "sha256": "4d313c9cc253356a354ba66789ddbf1cba05957fab1e95f9edf703b33a625799"
         },
         "muse-1024.png": {
           "size": 1024,
-          "bytes": 479422,
-          "sha256": "d6d5dac2133f01484c5fed9e6145b8ec94122649c1d2dcf79653ea5dc6170b8c"
+          "bytes": 601309,
+          "sha256": "ed43c76ff2d31c2e0ba89922a7038cbca345e5648b52104f6677259f874c69d0"
         }
       }
     },
     "sentinel": {
       "status": "approved-art",
-      "note": "Bat candidate B, approved 2026-12-28",
+      "note": "Bat, felt re-render 2026-12-28 of approved bat B",
       "files": {
         "sentinel.webp": {
           "size": 256,
-          "bytes": 5770,
-          "sha256": "bb547919b761c095024798aff93d31c1ff3b3e3a4b74e79f05f08e538637a7a8"
+          "bytes": 6238,
+          "sha256": "a40bd2d2c2994124b35b7bb15bfdba4abe6beda5ec8be4df3b3b6d7721e1f113"
         },
         "sentinel-1024.png": {
           "size": 1024,
-          "bytes": 529288,
-          "sha256": "4f7a878ce97cfa58462d969a5c87623f32c397865bb5e6caf91333cacf9f02d0"
+          "bytes": 678562,
+          "sha256": "6ef6f89409bbb7c2d39da182dceb60173e6445b3de6abc7b5fb814e187ee7b58"
         }
       }
     },
     "strategist": {
       "status": "proof",
-      "note": "Fox study",
+      "note": "Fox, felt re-render 2026-12-28",
       "files": {
         "strategist.webp": {
           "size": 256,
-          "bytes": 5634,
-          "sha256": "859171838f2b5f7503f75dadfa2336d6f277109458fa0039db73a53998ad8ee7"
+          "bytes": 5720,
+          "sha256": "2f1151cf949f372ac228a8f084b6ee975505765a2a2919ce13d3903a28e53d25"
         },
         "strategist-1024.png": {
           "size": 1024,
-          "bytes": 491436,
-          "sha256": "59d0a7ded244f0e4511954556f315ab0c2543b747afb43f6a8dd520742bda9d1"
+          "bytes": 648535,
+          "sha256": "5b84d1b21ab522a9648165e0c66ef70a7a2134a1cdb725955fb2f912cb748595"
         }
       }
     },
@@ -158,18 +159,18 @@
       }
     },
     "keeper": {
-      "status": "final",
-      "note": "Moth; card final 2026-12-25",
+      "status": "approved-art",
+      "note": "Moth, felt re-render 2026-12-28 of the approved moth; Val to re-confirm",
       "files": {
         "keeper.webp": {
           "size": 256,
-          "bytes": 7706,
-          "sha256": "d5904d280b0515282f9b066cd2c9de8fecb2a1b6d3c5a6ca5b1e00bb5724469f"
+          "bytes": 8424,
+          "sha256": "56d8e1d6891c03c60323cf0af428ab5e385f38e3d1d8f1d609c990b91f8538ca"
         },
         "keeper-1024.png": {
           "size": 1024,
-          "bytes": 580398,
-          "sha256": "795ada03beebc4ad1f1327e27a4f7cde51a2df3b694fb611c1c4a06bc4fb9858"
+          "bytes": 718009,
+          "sha256": "e46190df77ad2d189b4d765936c9bc238d803ce225fad531c00ae3a4bbbe8d53"
         }
       }
     }
