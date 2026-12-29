@@ -112,7 +112,7 @@
     },
     "sentinel": {
       "status": "approved-art",
-      "note": "Bat, felt re-render 2026-12-28 of approved bat B",
+      "note": "Bat, felt; approved by Val 2026-12-28 (card not marked final)",
       "files": {
         "sentinel.webp": {
           "size": 256,
@@ -159,8 +159,8 @@
       }
     },
     "keeper": {
-      "status": "approved-art",
-      "note": "Moth, felt re-render 2026-12-28 of the approved moth; Val to re-confirm",
+      "status": "final",
+      "note": "Moth, felt; approved by Val 2026-12-28; card final",
       "files": {
         "keeper.webp": {
           "size": 256,
