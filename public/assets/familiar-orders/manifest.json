@@ -1,0 +1,178 @@
+{
+  "name": "OpenCoven familiar Order emblems",
+  "base_url": "https://opencoven.ai/assets/familiar-orders/",
+  "updated": "2026-12-28",
+  "material": "All ten in matte felt (2026-12-28)",
+  "grade": "All art graded to one set tone (body, cream, lavender in CIELAB); see nine-orders/template/grade_art.py",
+  "rules": {
+    "supreme": "Use supreme (lioness) unless the familiar's pronouns are explicitly masculine (he/him/his, no she/her); then supreme-lion."
+  },
+  "statuses": {
+    "final": "Approved final art",
+    "approved-art": "Art approved, card not yet final",
+    "proof": "Proof art; may be replaced",
+    "placeholder": "No art yet"
+  },
+  "orders": {
+    "supreme": {
+      "status": "final",
+      "note": "Lioness, Val's art 2026-12-28; default Supreme; card final",
+      "files": {
+        "supreme.webp": {
+          "size": 256,
+          "bytes": 6960,
+          "sha256": "3454369c407d4668bca81f2c41decfd02ab7b088002ce00f1ab066cc3ec38c40"
+        },
+        "supreme-1024.png": {
+          "size": 1024,
+          "bytes": 697151,
+          "sha256": "befdfa9300de51e1e06d122783b7c0a5abdf620c0eab412973b831f91a46ec32"
+        }
+      }
+    },
+    "supreme-lion": {
+      "status": "final",
+      "note": "Lion, Val's art 2026-12-28; only for explicitly masculine pronouns (he/him); card final",
+      "files": {
+        "supreme-lion.webp": {
+          "size": 256,
+          "bytes": 7580,
+          "sha256": "3c186ccf23c11006f224e0b9db8c250c5075066a46b9f680bc55751b05e4c280"
+        },
+        "supreme-lion-1024.png": {
+          "size": 1024,
+          "bytes": 570078,
+          "sha256": "94d9dfa022da9f7c7468e50f30285d4ad2d25547e4257ea6bf55f01d3226831e"
+        }
+      }
+    },
+    "builder": {
+      "status": "final",
+      "note": "Cat, felt; approved by Val 2026-12-28; card final (hammer badge accepted as drawn)",
+      "files": {
+        "builder.webp": {
+          "size": 256,
+          "bytes": 5520,
+          "sha256": "3c013c009c36b15054ebef41cb896e6524c2f8e4415cb03787e4795059a3a8a9"
+        },
+        "builder-1024.png": {
+          "size": 1024,
+          "bytes": 736107,
+          "sha256": "4f02d4380ab38711c7e6385b1f58887342eacced6063d70d0bc8e3988a32897e"
+        }
+      }
+    },
+    "weaver": {
+      "status": "final",
+      "note": "Spider, felt; approved by Val 2026-12-28; card final",
+      "files": {
+        "weaver.webp": {
+          "size": 256,
+          "bytes": 7158,
+          "sha256": "e6704b8e5a5c18d688a7e15ccfafcd6956dbef53bda64b6592ca893dc9c61647"
+        },
+        "weaver-1024.png": {
+          "size": 1024,
+          "bytes": 764470,
+          "sha256": "f6a3b185db97ff45fdc6282c565349830f03ec801676bbc6eb8caf5f04b2efa4"
+        }
+      }
+    },
+    "examiner": {
+      "status": "final",
+      "note": "Owl, felt; approved by Val 2026-12-28; card final",
+      "files": {
+        "examiner.webp": {
+          "size": 256,
+          "bytes": 6782,
+          "sha256": "5ec5e875bdbb005003dc685bf1951eb1d50fc68327e845453c72360f938bc572"
+        },
+        "examiner-1024.png": {
+          "size": 1024,
+          "bytes": 742642,
+          "sha256": "8eb654c0d5dfcb1f30742290738f37a62e267170f57b81b14315b0dbd18cc46f"
+        }
+      }
+    },
+    "muse": {
+      "status": "final",
+      "note": "Rabbit, felt; approved by Val 2026-12-28; card final",
+      "files": {
+        "muse.webp": {
+          "size": 256,
+          "bytes": 5594,
+          "sha256": "4d313c9cc253356a354ba66789ddbf1cba05957fab1e95f9edf703b33a625799"
+        },
+        "muse-1024.png": {
+          "size": 1024,
+          "bytes": 601309,
+          "sha256": "ed43c76ff2d31c2e0ba89922a7038cbca345e5648b52104f6677259f874c69d0"
+        }
+      }
+    },
+    "sentinel": {
+      "status": "final",
+      "note": "Bat, felt; approved by Val 2026-12-28; card final",
+      "files": {
+        "sentinel.webp": {
+          "size": 256,
+          "bytes": 6238,
+          "sha256": "a40bd2d2c2994124b35b7bb15bfdba4abe6beda5ec8be4df3b3b6d7721e1f113"
+        },
+        "sentinel-1024.png": {
+          "size": 1024,
+          "bytes": 678562,
+          "sha256": "6ef6f89409bbb7c2d39da182dceb60173e6445b3de6abc7b5fb814e187ee7b58"
+        }
+      }
+    },
+    "strategist": {
+      "status": "final",
+      "note": "Fox, felt; approved by Val 2026-12-28; card final",
+      "files": {
+        "strategist.webp": {
+          "size": 256,
+          "bytes": 5720,
+          "sha256": "2f1151cf949f372ac228a8f084b6ee975505765a2a2919ce13d3903a28e53d25"
+        },
+        "strategist-1024.png": {
+          "size": 1024,
+          "bytes": 648535,
+          "sha256": "5b84d1b21ab522a9648165e0c66ef70a7a2134a1cdb725955fb2f912cb748595"
+        }
+      }
+    },
+    "herald": {
+      "status": "final",
+      "note": "Raven, Val's art 2026-12-28; card final",
+      "files": {
+        "herald.webp": {
+          "size": 256,
+          "bytes": 6540,
+          "sha256": "1a78986ef9acff4d3395b346d016c4794a4568816277e7228d4f7db5d4a4a8eb"
+        },
+        "herald-1024.png": {
+          "size": 1024,
+          "bytes": 673015,
+          "sha256": "a605bc46749e3eefa4b9487f95b92454477d519d12c5b5a908615e6f7d8f9841"
+        }
+      }
+    },
+    "keeper": {
+      "status": "final",
+      "note": "Moth, felt; approved by Val 2026-12-28; card final",
+      "files": {
+        "keeper.webp": {
+          "size": 256,
+          "bytes": 8424,
+          "sha256": "56d8e1d6891c03c60323cf0af428ab5e385f38e3d1d8f1d609c990b91f8538ca"
+        },
+        "keeper-1024.png": {
+          "size": 1024,
+          "bytes": 718009,
+          "sha256": "e46190df77ad2d189b4d765936c9bc238d803ce225fad531c00ae3a4bbbe8d53"
+        }
+      }
+    }
+  }
+}
