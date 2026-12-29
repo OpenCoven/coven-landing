@@ -47,8 +47,8 @@
       }
     },
     "builder": {
-      "status": "approved-art",
-      "note": "Cat, felt; art approved by Val 2026-12-28; card not final",
+      "status": "final",
+      "note": "Cat, felt; approved by Val 2026-12-28; card final (hammer badge accepted as drawn)",
       "files": {
         "builder.webp": {
           "size": 256,
@@ -63,8 +63,8 @@
       }
     },
     "weaver": {
-      "status": "approved-art",
-      "note": "Spider, felt; art approved by Val 2026-12-28; card not final",
+      "status": "final",
+      "note": "Spider, felt; approved by Val 2026-12-28; card final",
       "files": {
         "weaver.webp": {
           "size": 256,
@@ -79,8 +79,8 @@
       }
     },
     "examiner": {
-      "status": "approved-art",
-      "note": "Owl, felt; art approved by Val 2026-12-28; card not final",
+      "status": "final",
+      "note": "Owl, felt; approved by Val 2026-12-28; card final",
       "files": {
         "examiner.webp": {
           "size": 256,
@@ -95,8 +95,8 @@
       }
     },
     "muse": {
-      "status": "approved-art",
-      "note": "Rabbit, felt; art approved by Val 2026-12-28; card not final",
+      "status": "final",
+      "note": "Rabbit, felt; approved by Val 2026-12-28; card final",
       "files": {
         "muse.webp": {
           "size": 256,
@@ -127,8 +127,8 @@
       }
     },
     "strategist": {
-      "status": "approved-art",
-      "note": "Fox, felt; art approved by Val 2026-12-28; card not final",
+      "status": "final",
+      "note": "Fox, felt; approved by Val 2026-12-28; card final",
       "files": {
         "strategist.webp": {
           "size": 256,
@@ -143,8 +143,8 @@
       }
     },
     "herald": {
-      "status": "approved-art",
-      "note": "Raven, Val's art 2026-12-28",
+      "status": "final",
+      "note": "Raven, Val's art 2026-12-28; card final",
       "files": {
         "herald.webp": {
           "size": 256,
