@@ -47,18 +47,18 @@
       }
     },
     "builder": {
-      "status": "proof",
-      "note": "Still the cat. Val 2026-12-31: the Builder becomes a Panther and the cat moves to the Knight; this tile is replaced when the Panther art is approved",
+      "status": "approved-art",
+      "note": "Panther, felt; candidate A picked by Val 2026-12-31 (job c499a6bc); replaces the cat, which moved to the Knight",
       "files": {
         "builder.webp": {
           "size": 256,
-          "bytes": 5520,
-          "sha256": "3c013c009c36b15054ebef41cb896e6524c2f8e4415cb03787e4795059a3a8a9"
+          "bytes": 6096,
+          "sha256": "5391b2d698298ac0b615274fca4e388f715b924f579c95a34bbeed126e14dfe5"
         },
         "builder-1024.png": {
           "size": 1024,
-          "bytes": 736107,
-          "sha256": "4f02d4380ab38711c7e6385b1f58887342eacced6063d70d0bc8e3988a32897e"
+          "bytes": 814761,
+          "sha256": "eb5e39f0bf448dec8564cc42d344f728444abb24096f09c43efd6d336b2bbd5f"
         }
       }
     },
