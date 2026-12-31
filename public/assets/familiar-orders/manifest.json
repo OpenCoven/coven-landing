@@ -1,8 +1,8 @@
 {
   "name": "OpenCoven familiar Order emblems",
   "base_url": "https://opencoven.ai/assets/familiar-orders/",
-  "updated": "2026-12-28",
-  "material": "All ten in matte felt (2026-12-28)",
+  "updated": "2026-12-31",
+  "material": "All in matte felt (2026-12-28)",
   "grade": "All art graded to one set tone (body, cream, lavender in CIELAB); see nine-orders/template/grade_art.py",
   "rules": {
     "supreme": "Use supreme (lioness) unless the familiar's pronouns are explicitly masculine (he/him/his, no she/her); then supreme-lion."
@@ -47,8 +47,8 @@
       }
     },
     "builder": {
-      "status": "final",
-      "note": "Cat, felt; approved by Val 2026-12-28; card final (hammer badge accepted as drawn)",
+      "status": "proof",
+      "note": "Still the cat. Val 2026-12-31: the Builder becomes a Panther and the cat moves to the Knight; this tile is replaced when the Panther art is approved",
       "files": {
         "builder.webp": {
           "size": 256,
@@ -171,6 +171,22 @@
           "size": 1024,
           "bytes": 718009,
           "sha256": "e46190df77ad2d189b4d765936c9bc238d803ce225fad531c00ae3a4bbbe8d53"
+        }
+      }
+    },
+    "knight": {
+      "status": "approved-art",
+      "note": "Cat, felt; the original Builder cat, unchanged; tenth Order, Val 2026-12-31; card not yet built",
+      "files": {
+        "knight.webp": {
+          "size": 256,
+          "bytes": 5520,
+          "sha256": "3c013c009c36b15054ebef41cb896e6524c2f8e4415cb03787e4795059a3a8a9"
+        },
+        "knight-1024.png": {
+          "size": 1024,
+          "bytes": 736107,
+          "sha256": "4f02d4380ab38711c7e6385b1f58887342eacced6063d70d0bc8e3988a32897e"
         }
       }
     }
