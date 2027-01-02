@@ -1,0 +1,82 @@
+---
+interface Props { embedded?: boolean }
+const { embedded = false } = Astro.props;
+const Heading = embedded ? 'h2' : 'h1';
+---
+<div class:list={['demo-track', { embedded }]}>
+  {embedded && <div class="stops" aria-hidden="true"><i></i><i></i><i></i></div>}
+    <section id="board" aria-labelledby="how-title" class="wrap walkthrough">
+      <div class="story">
+        <Heading id="how-title">How it works</Heading>
+        <div hidden class="journey" role="group" aria-label="Demo steps">
+          <div class="track" aria-hidden="true"><i></i></div>
+          <button aria-current="step"><b>1</b>Worktrees</button>
+          <button><b>2</b>Claims</button>
+          <button><b>3</b>Review</button>
+        </div>
+      </div>
+      <article class="example" aria-label="Illustrative session" id="outcomes">
+        <div class="example-head">
+          <span><svg class="icon" aria-hidden="true"><use href="#folder"/></svg><code>~/dev/opencoven</code></span>
+          <span class="example-tag">Demo · 2 of 3</span>
+        </div>
+        <div class="scene" role="status">Hexi claims the issue first.</div>
+        <div class="record">
+          <div class="record-label"><svg class="icon" aria-hidden="true"><use href="#branch"/></svg><code>issue-42</code><span>Composer shortcuts</span><strong class="owner">Claimed by Hexi</strong></div>
+          <div class="familiar">
+            <div class="portrait fox" aria-hidden="true"></div>
+            <div><h3>Hexi</h3><span>Claude Code</span></div>
+            <span class="result"><i aria-hidden="true"></i><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Claim active</span>
+          </div>
+          <div class="familiar">
+            <div class="portrait owl" aria-hidden="true"></div>
+            <div><h3>Sage</h3><span>Codex</span></div>
+            <span class="result"><i aria-hidden="true"></i><svg class="icon" aria-hidden="true"><use href="#close"/></svg>Claim refused</span>
+          </div>
+        </div>
+        <div class="handoff">
+          <div hidden class="event">
+            <svg class="icon" aria-hidden="true"><use href="#branch"/></svg>
+            <span>Separate checkouts keep edits apart. Both agents can still pick the same issue.</span>
+          </div>
+          <div class="event">
+            <svg class="icon" aria-hidden="true"><use href="#check"/></svg>
+            <span>Coven refuses Sage’s duplicate claim. Hexi can now propose a fix for you to review.</span>
+          </div>
+          <div hidden class="event change">
+            <span>Hexi’s proposed send shortcut</span>
+            <div><kbd>Enter</kbd><span aria-hidden="true"> → </span><kbd>Ctrl + Enter</kbd></div>
+          </div>
+        </div>
+        <div class="review-row">
+          <div class="stage-note" hidden></div><button hidden class="button secondary" id="advance"></button>
+          <div><span class="decision" role="status">Pending review</span><span class="meta">1 file changed</span></div>
+          <a class="button secondary" data-review="" href="#review">Review change</a>
+        </div>
+      </article>
+      <div class="proof"><a class="ref" href="https://docs.opencoven.ai/docs/cli/repo-workflow#worktrees"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Worktree commands</a><a class="ref" href="https://github.com/OpenCoven/coven/blob/main/docs/reference/cli-claim.md"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Claim rules</a><a class="ref" href="https://docs.opencoven.ai/docs/cli/repo-workflow#ward"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Review guide</a>
+      {embedded && <a class="back-top" href="#top">↑ Back to top</a>}
+      </div>
+    </section>
+
+</div>
+    <section id="review" class="sheet" aria-labelledby="review-title">
+      <a class="icon-button dismiss" href="#outcomes" aria-label="Close review"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></a>
+      <h2 id="review-title">Composer shortcuts</h2>
+      <div class="byline"><div class="portrait fox"></div>Hexi · Proposed change</div>
+      <div class="try" hidden>
+        <button data-key="plain"><kbd>Enter</kbd></button>
+        <button data-key="send"><kbd>⌘</kbd> + <kbd>Enter</kbd></button>
+        <output aria-live="polite">New line</output>
+      </div>
+      <div class="diff">
+        <code><svg class="icon" aria-hidden="true"><use href="#file"/></svg>ui/composer/shortcuts.ts</code>
+        <pre><span>- send: 'Enter',</span><span>+ send: 'Mod+Enter',</span></pre>
+      </div>
+      <div class="notice"><strong class="decision">Pending review</strong><span>Demo only · No repository changes</span></div>
+      <div class="buttons" hidden>
+        <button class="button primary" type="button" data-choice="Accepted">Accept change</button>
+        <button class="button secondary" type="button" data-choice="Changes requested">Request changes</button>
+        <button class="button secondary" type="button" data-choice="Pending review" hidden>Reset example</button>
+      </div>
+    </section>

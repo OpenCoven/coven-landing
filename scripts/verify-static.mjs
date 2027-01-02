@@ -250,8 +250,7 @@ if (existsSync(distIndex)) {
   const narrativeOrder = [
     'data-nav=',
     'id="top"',
-    'id="board"',
-    'id="outcomes"',
+    'id="runtime-list"',
     'id="get"',
   ];
   let previousPosition = -1;
@@ -265,11 +264,9 @@ if (existsSync(distIndex)) {
     previousPosition = position;
   }
 
-  // The redesign ships an interactive product board, so the
-  // budget is wider than the old landing's — but still a hard ceiling so a
-  // dependency cannot creep in unnoticed.
+  // Keep page-specific interactions small. Release files use native downloads.
   const javascriptBudget = await getInitialJavascriptBudget(html);
-  const maximumInitialJavascript = 120 * 1024;
+  const maximumInitialJavascript = 16 * 1024;
   if (javascriptBudget.bytes >= maximumInitialJavascript) {
     throw new Error(
       `Homepage initial JavaScript is ${javascriptBudget.bytes} gzip bytes; budget is below ${maximumInitialJavascript}`,
@@ -280,23 +277,17 @@ if (existsSync(distIndex)) {
   );
 
   const requiredRedesignCopy = [
-    "Stop being your agents' control plane.",
-    'one loses the work',
-    'One shared record.',
-    'What changes on day one',
-    'Agents stop overwriting each other',
-    'Claims and memory outlive the session',
-    'You stay the authority',
-    'Install Cave, then open a repo.',
-    'Download Cave for macOS',
+    'Many agents.', 'One codebase.', 'Download Cave',
     'npm i -g @opencoven/cli',
     'https://discord.gg/opencoven',
     'https://testflight.apple.com/join/61Dqw8y4',
     'Cave is the desktop app for Coven.',
-    'https://docs.opencoven.ai/docs/guide/getting-started',
-    'data-art="win-x64"',
-    'data-art="mac-arm64"',
-    'data-art="linux-amd64"',
+    'Scroll to show more', 'id="board"', 'Join iOS TestFlight',
+    'Claude Code', 'Codex', 'GitHub Copilot', 'Gemini', 'Hermes', 'OpenClaw',
+    'OpenCode', 'Ollama', 'LM Studio', 'https://github.com/OpenCoven/coven-cave/releases/latest',
+    'data-art="win-x64"', 'data-art="mac-arm64"',
+    'data-art="linux-amd64"', 'data-art="mac-x64"',
+    '/download/windows', '/download/mac', '/download/mac-intel', '/download/linux',
   ];
   const missingCopy = requiredRedesignCopy.filter(
     (needle) => !renderedText.includes(needle) && !html.includes(needle),
@@ -307,28 +298,34 @@ if (existsSync(distIndex)) {
     );
   }
 
+  const styles = await readFile(path.join(root, 'src/styles/home.css'), 'utf8');
   const redesignAssets = [
+    ...['apple', 'discord', 'gemini', 'home-hermes', 'home-openclaw', 'opencode', 'ollama', 'lmstudio']
+      .map(name => [`logos/${name}.svg`, `/logos/${name}.svg`]),
+    ['assets/familiars.webp','/assets/familiars.webp'],
     ['assets/opencoven-mark-line.svg', '/assets/opencoven-mark-line.svg'],
-    ['logos/anthropic.svg', '/logos/anthropic.svg'],
+    ['logos/claude.svg', '/logos/claude.svg'],
+    ['logos/copilot.svg', '/logos/copilot.svg'],
+    ['logos/github.svg', '/logos/github.svg'],
+    ['assets/raven.webp', '/assets/raven.webp'],
+    ['assets/raven-compact.webp', '/assets/raven-compact.webp'],
+    ['assets/raven-day.webp', '/assets/raven-day.webp'],
     ['logos/openai.svg', '/logos/openai.svg'],
   ];
   for (const [file, ref] of redesignAssets) {
     if (!existsSync(path.join(publicDir, file))) {
       throw new Error(`Missing redesign public asset: ${file}`);
     }
-    if (!html.includes(ref)) {
+    if (!html.includes(ref) && !styles.includes(ref)) {
       throw new Error(`Homepage does not reference ${ref}`);
     }
   }
 
-  // the footer's Product links point at pages that do not exist yet — the
-  // column ships hidden until they do
-  const productColumn = html.indexOf('display: none; flex-direction: column');
-  if (productColumn === -1) {
-    throw new Error('Footer Product column is visible but its pages do not exist yet');
-  }
-
+  // The landing page has no links to the unbuilt product routes.
   for (const forbidden of [
+    'href="/cave"', 'href="/code"', 'href="/cli"',
+    'href="https://opencoven.ai/cave"', 'href="https://opencoven.ai/code"',
+    'href="https://opencoven.ai/cli"',
     // the hero dial was removed (landing handoff H1): neither its control, its caption,
     // nor its WebGL dependency may come back onto the homepage
     'data-action="togglePower"',
@@ -364,7 +361,11 @@ if (existsSync(distIndex)) {
   const hiwHtml = await readFile(distHiw, 'utf8');
   for (const needle of [
     'How it works · OpenCoven',
-    'Every agent already has its own worktree',
+    'id="board"', 'id="outcomes"', 'Claim active', 'Claim refused', 'Pending review',
+    'ui/composer/shortcuts.ts', 'Review change', 'Demo only',
+    'https://docs.opencoven.ai/docs/cli/repo-workflow#worktrees',
+    'https://github.com/OpenCoven/coven/blob/main/docs/reference/cli-claim.md',
+    'https://docs.opencoven.ai/docs/cli/repo-workflow#ward',
   ]) {
     if (!hiwHtml.includes(needle)) {
       throw new Error(`Missing expected copy in dist/how-it-works/index.html: ${needle}`);
