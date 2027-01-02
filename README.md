@@ -70,6 +70,10 @@ Vercel auto-detects Astro (pnpm via `pnpm-lock.yaml`) and serves `dist/`.
 asset on GitHub Releases, and `/stream/:platform` to `api/stream.js` (see
 below).
 
+`vercel.json` also makes browsers recheck `/assets/familiar-orders/` on each
+use. Emblem art is replaced at the same URL, so it must not be cached as
+`immutable`.
+
 ## Download pipeline
 
 The hero's primary download card detects the visitor's platform
